@@ -1,0 +1,88 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A slideshow recapping 2026 in running, styled like Spotify Wrapped. It is a static site with no build step, no package manager and no tests. The same deck renders in three formats: web (16:9), Instagram Reel (9:16) and Instagram post (4:5). It exports PNGs per slide (or a zip of all slides) and a video recording.
+
+## Run
+
+```sh
+python3 -m http.server 8765   # then open http://localhost:8765
+```
+
+Always serve it over HTTP, not `file://`. html-to-image has to fetch the fonts and images from the same origin, or PNG and video export break.
+
+URL params:
+- `?format=web|reel|post#<1-based slide>` picks the format and the slide.
+- `&clean=1` hides the toolbar, counter and nav buttons.
+- `&still=1` turns off all entrance animations and the count-up. Use it for deterministic screenshots.
+
+Keyboard shortcuts:
+- `←` / `→` / `Space`: move between slides
+- `P`: play or pause autoplay
+- `H`: toggle the toolbar, counter and nav buttons
+- `1` / `2` / `3`: switch to web, reel or post format
+
+## Verifying visual changes
+
+Headless Chrome screenshots work well. Use the stage's aspect ratio as the window size, and give each instance its own `--user-data-dir`, because parallel runs that share a profile produce blank shots:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir=<tmp>/p-reel \
+  --hide-scrollbars --window-size=540,960 --virtual-time-budget=4000 \
+  --screenshot=<tmp>/reel-2.png "http://localhost:8765/?format=reel&clean=1&still=1#2"
+```
+
+Always pass `still=1`. Under `--virtual-time-budget`, the rAF-driven count-up stalls the CSS animations, and slides come out half-faded.
+
+`window.YIRPlayer` exposes `go`, `snapshot(i)`, `exportAllPngs`, `recordVideo` and `state`. A test can drive these over Chrome DevTools Protocol, for example `snapshot(i).then(c => c.toDataURL())`.
+
+## Architecture
+
+The scripts load in a fixed order as plain `<script>` tags, each attaching to `window`:
+
+1. **`data.js`** sets `window.YIR`. Every piece of content lives here: numbers, races, PRs, highlights, pacer races, medals and thanks. Content edits belong here, not in templates. Each `photo` field is a path under `photos/`, or `""` for a striped placeholder. A missing file falls back to the placeholder through `onerror`.
+2. **`decor.js`** sets `window.Decor`. It has SVG generators: `splatter`, `speedLines` and `lineChart` (monthly km). They use a seeded PRNG (mulberry32), so the decoration is identical in the web view, PNG export and video frames. Keep seeds fixed.
+3. **`slides.js`** sets `window.Slides.buildDeck(formatName)`. It returns an ordered array of `{ key, label, theme, html }`.
+   - `theme` is one of `light`, `dark`, `orange` or `image`, and maps to the `.theme-*` classes.
+   - `highlights` expands to one slide per entry.
+   - Only the chart takes per-format pixel sizes in JS (the `CHART` table). Every other per-format difference lives in CSS.
+4. **`app.js`** is the player.
+   - `render()` rebuilds the whole deck whenever the format changes.
+   - The stage always has the format's real pixel size (`FORMATS`), centered and fitted to the window with a CSS `transform: scale`.
+
+### Format system
+
+The stage carries `data-format`. `styles.css` defines per-format scale variables on `.stage[data-format=…]`: `--pad`, `--pad-t`, `--pad-b`, `--fs-hero`, `--fs-h1`, `--fs-stat` and so on. Layout overrides go in rules scoped by format.
+
+The Reel format's `--pad-t: 220px` and `--pad-b: 340px` keep content out of the areas Instagram covers with its UI. Preserve them.
+
+When adding a slide, check all three formats.
+
+### Animation vs. export
+
+- Elements with `.anim` (staggered by the inline `--d` variable), the chart line and points, and `.splat` animate only inside `.slide.is-active`.
+- Exports render the slide offscreen in `#capture-host` inside a `.stage--capture` wrapper. CSS there forces every animated element to its final state, and `?still=1` adds `.no-anim` with the same effect. Any new animated element must be added to those override selectors, or it is captured mid-animation or invisible.
+- Count-up numbers already hold their final value in the HTML, and `countUp` animates them only on the live stage.
+
+### Exports (`app.js`)
+
+- **PNG export:** `snapshot(i)` calls `htmlToImage.toCanvas` at full stage size, with `pixelRatio: 1`.
+- **Video export:** `recordVideo()` snapshots every slide, then plays them on a canvas with a slow zoom and an orange wipe transition. `MediaRecorder` captures the canvas in real time.
+  - Container: mp4 (H.264) when the browser supports it, otherwise webm.
+  - Timing comes from the `VIDEO` constant.
+  - The video is made of stills, so live animations such as the chart drawing in don't appear in it.
+
+### External dependencies
+
+Two CDN scripts are loaded from `index.html`: `html-to-image@1.11.11` and `jszip@3.10.1`.
+
+## Style
+
+The look mirrors the user's site, jay-han.com/pace-calculator:
+- **Colours:** black, white, grays, and hot orange `#FE4A00` as the accent. In headings, colons use `.accent` / `.kicker__c`, an echo of the site's `Pace : Calculator` hero.
+- **Fonts:** the display font Cafe24PROUP and the body font Geist, both self-hosted in `assets/fonts/`.
+- **Images:** `assets/img/header-bg.jpg` and `footer-bg.jpg` come from that site.
+- **Visual language:** thin divider lines, pill shapes, and splatter or speed-line decoration.

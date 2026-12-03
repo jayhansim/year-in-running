@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>2026 · Year in Running</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Toolbar (press H to hide for clean screen recording) -->
+  <div class="toolbar" id="toolbar">
+    <div class="tb-group" id="format-switch" role="tablist" aria-label="Format"></div>
+    <div class="tb-group">
+      <button class="tb-btn" id="btn-play" title="Autoplay (P)">▶ Play</button>
+      <button class="tb-btn" id="btn-png" title="Download current slide as PNG">PNG</button>
+      <button class="tb-btn" id="btn-zip" title="Download every slide as PNG (zip)">All PNGs</button>
+      <button class="tb-btn tb-btn--accent" id="btn-rec" title="Render slides into a video file">● Record video</button>
+    </div>
+  </div>
+
+  <main class="viewport" id="viewport">
+    <div class="stage" id="stage"></div>
+    <button class="nav nav--prev" id="prev" aria-label="Previous slide">‹</button>
+    <button class="nav nav--next" id="next" aria-label="Next slide">›</button>
+  </main>
+
+  <div class="counter" id="counter"></div>
+
+  <!-- offscreen host used for PNG/video snapshots -->
+  <div id="capture-host" aria-hidden="true"></div>
+
+  <!-- progress overlay for exports -->
+  <div class="busy" id="busy" hidden>
+    <div class="busy__card">
+      <p class="busy__title" id="busy-title">Working…</p>
+      <div class="busy__bar"><span id="busy-bar"></span></div>
+      <p class="busy__hint" id="busy-hint">Keep this tab in front while it runs.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="data.js"></script>
+  <script src="decor.js"></script>
+  <script src="slides.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

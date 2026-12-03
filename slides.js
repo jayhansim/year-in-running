@@ -1,0 +1,229 @@
+/* Slide templates. Each builder returns { key, theme, html }.
+   Layout differences between formats live in styles.css ([data-format=...]). */
+
+(function () {
+  const D = window.YIR;
+  const { splatter, speedLines, lineChart } = window.Decor;
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  const total = (D.monthly || []).reduce((a, b) => a + b.km, 0);
+
+  const sig = () => `<footer class="sig"><span>${esc(D.runner.name)}</span><span class="sig__dot"></span><span>${D.year} Year in Running</span></footer>`;
+  const kicker = (n, label) => `<p class="kicker anim"><span class="kicker__n">${String(n).padStart(2, "0")}</span><span class="kicker__c">:</span>${esc(label)}</p>`;
+
+  const photo = (src, label, cls = "") =>
+    src
+      ? `<div class="photo ${cls}"><img src="${esc(src)}" alt="" onerror="this.parentNode.classList.add('photo--missing');this.remove()"/><span class="photo__ph">${esc(label)}</span></div>`
+      : `<div class="photo photo--missing ${cls}"><span class="photo__ph">${esc(label)}</span></div>`;
+
+  /* chart size per format (stage px) */
+  const CHART = {
+    web: { w: 1728, h: 600, fs: 24 },
+    reel: { w: 920, h: 860, fs: 26 },
+    post: { w: 920, h: 640, fs: 24 },
+  };
+
+  const builders = {
+    cover: () => ({
+      theme: "image",
+      html: `
+        <div class="bg bg--cover"><img src="assets/img/footer-bg.jpg" alt=""/></div>
+        <div class="frame">
+          <p class="kicker anim"><span class="kicker__n">${esc(D.runner.handle)}</span></p>
+          <div class="cover__title">
+            <h1 class="display cover__year anim" style="--d:1">${D.year}</h1>
+            <p class="display cover__sub anim" style="--d:2">Year <span class="accent-dark">:</span> in Running</p>
+          </div>
+          ${sig()}
+        </div>`,
+    }),
+
+    summary: () => {
+      const s = D.summary;
+      const stat = (label, value, unit, cls = "", i = 0) => `
+        <div class="stat ${cls} anim" style="--d:${i + 1}">
+          <p class="stat__label">${label}</p>
+          <p class="stat__value display"><span data-count="${value}">${fmt(value)}</span>${unit ? `<small>${unit}</small>` : ""}</p>
+        </div>`;
+      return {
+        theme: "light",
+        html: `
+          <div class="deco deco--tr">${splatter({ seed: 11, w: 700, h: 500, n: 220, angle: -25 })}</div>
+          <div class="frame">
+            ${kicker(1, "The year in numbers")}
+            <h2 class="h1 anim" style="--d:1">You kept<br/>showing up.</h2>
+            <div class="stats">
+              ${stat("Distance", s.distanceKm, "km", "", 0)}
+              ${stat("Training load", s.trainingLoad, "", "", 1)}
+              ${stat("Races", s.races, "", "", 2)}
+              ${stat("Podiums", s.podiums, "", "stat--accent", 3)}
+            </div>
+            <p class="footnote anim" style="--d:6">${fmt(s.runs)} runs · ${fmt(s.hours)} hours on feet</p>
+            ${sig()}
+          </div>`,
+      };
+    },
+
+    monthly: (fmtName) => {
+      const peak = D.monthly.reduce((a, b) => (b.km > a.km ? b : a));
+      const c = CHART[fmtName];
+      return {
+        theme: "dark",
+        html: `
+          <div class="deco deco--lines-b">${speedLines({ seed: 21, w: 1400, h: 260, n: 50, opacity: 0.35 })}</div>
+          <div class="frame">
+            ${kicker(2, "Month by month")}
+            <div class="chart-head anim" style="--d:1">
+              <h2 class="h1">${fmt(total)}<small>km</small></h2>
+              <p class="chart-head__note">Biggest month: <b>${esc(peak.m)}</b> with ${fmt(peak.km)} km</p>
+            </div>
+            <div class="chart-wrap anim" style="--d:2">${lineChart(D.monthly, { ...c, dark: true })}</div>
+            ${sig()}
+          </div>`,
+      };
+    },
+
+    prs: () => ({
+      theme: "orange",
+      html: `
+        <div class="deco deco--br">${splatter({ seed: 31, w: 700, h: 600, n: 260, color: "#000", angle: 30, opacity: 0.85 })}</div>
+        <div class="frame">
+          ${kicker(3, "Personal records")}
+          <h2 class="h1 anim" style="--d:1">New<br/>PRs.</h2>
+          <ol class="pr-list">
+            ${D.prs.map((p, i) => `
+              <li class="pr anim" style="--d:${i + 2}">
+                <span class="pr__dist">${esc(p.distance)}</span>
+                <span class="pr__time display">${esc(p.time)}</span>
+                <span class="pr__meta">${esc(p.where)}<br/>${esc(p.date)}</span>
+              </li>`).join("")}
+          </ol>
+          <p class="badge anim" style="--d:8">Source: COROS</p>
+          ${sig()}
+        </div>`,
+    }),
+
+    races: () => {
+      const tag = { podium: "Podium", pacer: "Pacer", pr: "PR" };
+      return {
+        theme: "light",
+        html: `
+          <div class="frame">
+            ${kicker(4, "Race calendar")}
+            <h2 class="h1 anim" style="--d:1">${D.races.length} start lines.</h2>
+            <ul class="race-list ${D.races.length > 8 ? "race-list--dense" : ""}">
+              ${D.races.map((r, i) => `
+                <li class="race anim" style="--d:${Math.min(i + 2, 14)}">
+                  <span class="race__date">${esc(r.date)}</span>
+                  <span class="race__name">${esc(r.name)}</span>
+                  <span class="race__dist">${esc(r.distance)}</span>
+                  <span class="race__time">${esc(r.time)}</span>
+                  <span class="race__tag">${r.result ? `<i class="tag tag--${r.result}">${tag[r.result]}</i>` : ""}</span>
+                </li>`).join("")}
+            </ul>
+            ${sig()}
+          </div>`,
+      };
+    },
+
+    highlight: (_f, h, idx) => ({
+      theme: "dark",
+      html: `
+        <div class="hl">
+          ${photo(h.photo, `photo · ${h.race}`, "hl__photo")}
+          <div class="hl__shade"></div>
+          <div class="deco deco--hl">${splatter({ seed: 40 + idx, w: 800, h: 500, n: 240, angle: -15 })}</div>
+        </div>
+        <div class="frame">
+          ${kicker(5, `Highlight ${idx + 1} of ${D.highlights.length}`)}
+          <div class="hl__body">
+            <p class="hl__date anim" style="--d:1">${esc(h.date)}</p>
+            <h2 class="h1 anim" style="--d:2">${esc(h.race)}</h2>
+            <p class="hl__tagline anim" style="--d:3">${esc(h.tagline)}</p>
+            <div class="hl__stats">
+              ${h.stats.map((s, i) => `<div class="hl__stat anim" style="--d:${i + 4}"><p class="stat__label">${esc(s.label)}</p><p class="display">${esc(s.value)}</p></div>`).join("")}
+            </div>
+          </div>
+          ${sig()}
+        </div>`,
+    }),
+
+    pacer: () => ({
+      theme: "dark",
+      html: `
+        <div class="deco deco--lines-t">${speedLines({ seed: 61, w: 1400, h: 300, n: 60, dir: -1, opacity: 0.5 })}</div>
+        <div class="frame">
+          ${kicker(6, "New role unlocked")}
+          <div class="pacer-head anim" style="--d:1">
+            <p class="display pacer-x">×${D.pacer.length}</p>
+            <h2 class="h1">Ran as<br/>a <span class="accent">pacer.</span></h2>
+          </div>
+          <p class="lede anim" style="--d:2">Not my race, but everyone else's. Holding the flag and someone else's goal was a completely new kind of run.</p>
+          <div class="pacer-cards">
+            ${D.pacer.map((p, i) => `
+              <article class="pcard anim" style="--d:${i + 3}">
+                <p class="pcard__pace display">${esc(p.pace)}<small>/km</small></p>
+                <p class="pcard__race">${esc(p.race)}</p>
+                <p class="pcard__meta">${esc(p.distance)} · target ${esc(p.target)}</p>
+                <p class="pcard__note">${esc(p.note)}</p>
+              </article>`).join("")}
+          </div>
+          ${sig()}
+        </div>`,
+    }),
+
+    medals: () => ({
+      theme: "light",
+      html: `
+        <div class="deco deco--bl">${splatter({ seed: 71, w: 700, h: 500, n: 200, angle: 15 })}</div>
+        <div class="frame">
+          ${kicker(7, "Hardware")}
+          <h2 class="h1 anim" style="--d:1">${D.medals.length} medals.</h2>
+          <div class="medals">
+            ${D.medals.map((m, i) => `
+              <figure class="medal anim" style="--d:${i + 2}">
+                ${photo(m.photo, String(i + 1).padStart(2, "0"), "medal__img")}
+                <figcaption>${esc(m.name)}</figcaption>
+              </figure>`).join("")}
+          </div>
+          ${sig()}
+        </div>`,
+    }),
+
+    thanks: () => ({
+      theme: "dark",
+      html: `
+        <div class="bg bg--band"><img src="assets/img/header-bg.jpg" alt=""/></div>
+        <div class="frame">
+          ${kicker(8, "Thank you")}
+          <div class="thanks">
+            <p class="thanks__to anim" style="--d:1">To</p>
+            <h2 class="h1 anim" style="--d:2">${esc(D.thanks.club)}</h2>
+            <p class="lede anim" style="--d:3">${esc(D.thanks.message)}</p>
+            <ul class="chips">
+              ${D.thanks.friends.map((f, i) => `<li class="chip anim" style="--d:${i + 4}">${esc(f)}</li>`).join("")}
+            </ul>
+          </div>
+          <p class="display signoff anim" style="--d:9">${esc(D.thanks.signoff).replace(":", '<span class="accent">:</span>')}</p>
+        </div>`,
+    }),
+  };
+
+  /* Ordered deck. Highlights expand into one slide each. */
+  function buildDeck(formatName) {
+    const deck = [];
+    const push = (key, label, b) => deck.push({ key, label, ...b });
+    push("cover", "Cover", builders.cover(formatName));
+    push("summary", "Summary", builders.summary(formatName));
+    push("monthly", "Monthly", builders.monthly(formatName));
+    push("prs", "PRs", builders.prs(formatName));
+    push("races", "Races", builders.races(formatName));
+    D.highlights.forEach((h, i) => push(`highlight-${i + 1}`, `Highlight ${i + 1}`, builders.highlight(formatName, h, i)));
+    push("pacer", "Pacer", builders.pacer(formatName));
+    push("medals", "Medals", builders.medals(formatName));
+    push("thanks", "Thanks", builders.thanks(formatName));
+    return deck;
+  }
+
+  window.Slides = { buildDeck };
+})();
