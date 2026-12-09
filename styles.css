@@ -9,8 +9,8 @@
   --black: #000000;
   --ink-2: #0d0d0d;
   --white: #ffffff;
-  --mint: #52FFC5;
-  --cover-ink: var(--mint); /* cover name colour, set live by the toolbar picker */
+  --name-ink: #FFD08F;
+  --cover-ink: var(--name-ink); /* cover name colour, set live by the toolbar picker */
   --g25: #f9f9f9;
   --g50: #f5f5f5;
   --g100: #eeeeee;
@@ -232,7 +232,7 @@ body.clean .viewport { inset: 0; }
 .cover__title { margin-block: auto; }
 .cover__year { font-size: var(--fs-hero); line-height: .82; }
 .cover__sub { font-size: calc(var(--fs-h1) * .8); margin-top: .45em; }
-.cover__name { font-size: calc(var(--fs-h1) * 1.1); margin-top: 0; margin-bottom: .3em; color: var(--cover-ink); }
+.cover__name { font-size: calc(var(--fs-h1) * 1.1); margin-top: 0; margin-bottom: .6em; color: var(--cover-ink); }
 .stage[data-format="web"] .cover__title { margin-left: 38%; }
 
 /* =========================================================================

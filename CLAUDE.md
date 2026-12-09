@@ -18,7 +18,7 @@ URL params:
 - `?format=web|reel|post#<1-based slide>` picks the format and the slide.
 - `&clean=1` hides the toolbar, counter and nav buttons.
 - `&still=1` turns off all entrance animations and the count-up. Use it for deterministic screenshots.
-- `&ink=<hex>` (no `#`) sets the colour of the name on the cover, overriding the toolbar picker. The picker sets `--cover-ink` on `:root` (default `#52FFC5`) and remembers it in `localStorage`.
+- `&ink=<hex>` (no `#`) sets the colour of the name on the cover, overriding the toolbar picker. The picker sets `--cover-ink` on `:root` (default `#FFD08F`) and remembers it in `localStorage`.
 
 Keyboard shortcuts:
 - `←` / `→` / `Space`: move between slides
