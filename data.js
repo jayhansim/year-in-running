@@ -6,7 +6,7 @@
 
 window.YIR = {
   year: 2026,
-  runner: { name: "Jay Han", handle: "@jay.han" },
+  runner: { name: "JayHan", firstName: "Junhan", handle: "@jayhan" },
 
   /* Slide 2 — high-level summary */
   summary: {

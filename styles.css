@@ -9,6 +9,8 @@
   --black: #000000;
   --ink-2: #0d0d0d;
   --white: #ffffff;
+  --mint: #52FFC5;
+  --cover-ink: var(--mint); /* cover name colour, set live by the toolbar picker */
   --g25: #f9f9f9;
   --g50: #f5f5f5;
   --g100: #eeeeee;
@@ -52,6 +54,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .seg:hover, .tb-btn:hover { border-color: rgba(255,255,255,.4); }
 .seg--on { background: var(--white); color: var(--black); border-color: var(--white); }
+.tb-color { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--g400); }
+.tb-color input[type="color"] {
+  width: 30px; height: 30px; padding: 0; border: 1px solid rgba(255,255,255,.16); border-radius: 50%;
+  background: transparent; cursor: pointer; overflow: hidden;
+}
+.tb-color input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.tb-color input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
 .tb-btn--accent { background: var(--orange); border-color: var(--orange); color: var(--white); }
 
 .viewport { position: fixed; inset: 56px 0 36px 0; }
@@ -141,7 +150,6 @@ body.clean .viewport { inset: 0; }
 .h1 { font-family: var(--display); font-weight: 400; font-size: var(--fs-h1); line-height: .98; letter-spacing: -0.01em; }
 .h1 small, .display small { font-family: var(--sans); font-size: .28em; font-weight: 500; margin-left: .25em; letter-spacing: 0; }
 .accent { color: var(--orange); }
-.accent-dark { color: var(--orange); }
 .lede { font-size: var(--fs-lede); line-height: 1.35; max-width: 30ch; color: inherit; opacity: .8; }
 
 .kicker {
@@ -152,14 +160,6 @@ body.clean .viewport { inset: 0; }
 .kicker__c { color: var(--orange); font-weight: 700; }
 .theme-orange .kicker__c { color: var(--white); }
 
-.sig {
-  margin-top: auto; display: flex; align-items: center; gap: .8em;
-  font-size: calc(var(--fs-label) * .9); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; opacity: .55;
-  border-top: 1px solid currentColor; padding-top: calc(var(--fs-label) * 1);
-  border-color: color-mix(in srgb, currentColor 25%, transparent);
-}
-.sig__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
-.theme-orange .sig__dot { background: var(--black); }
 
 .stat__label { font-size: var(--fs-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
 .badge {
@@ -229,12 +229,11 @@ body.clean .viewport { inset: 0; }
 .bg--cover img { object-position: 8% 50%; }
 .stage[data-format="reel"] .bg--cover img { object-position: 16% 50%; }
 .bg--cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.0) 40%, rgba(0,0,0,.55)); }
-.cover__title { margin-top: auto; }
+.cover__title { margin-block: auto; }
 .cover__year { font-size: var(--fs-hero); line-height: .82; }
-.cover__sub { font-size: calc(var(--fs-h1) * .8); margin-top: .2em; }
+.cover__sub { font-size: calc(var(--fs-h1) * .8); margin-top: .45em; }
+.cover__name { font-size: calc(var(--fs-h1) * 1.1); margin-top: 0; margin-bottom: .3em; color: var(--cover-ink); }
 .stage[data-format="web"] .cover__title { margin-left: 38%; }
-.theme-image .sig { opacity: .85; }
-.theme-image .sig__dot { background: var(--white); }
 
 /* =========================================================================
    02 Summary
@@ -375,9 +374,6 @@ body.clean .viewport { inset: 0; }
 /* =========================================================================
    Per-format tweaks
    ========================================================================= */
-/* cover colon: orange over the dark web crop, black over the orange vertical crops */
-.stage[data-format="reel"] .cover__sub .accent-dark,
-.stage[data-format="post"] .cover__sub .accent-dark { color: var(--black); }
 
 /* reel summary: one tall column, Spotify-style */
 .stage[data-format="reel"] .stats { grid-template-columns: 1fr; }

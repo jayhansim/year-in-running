@@ -302,6 +302,21 @@
   // handy for the console / automation
   window.YIRPlayer = { go, snapshot, exportAllPngs, recordVideo, get state() { return state; } };
 
+  // cover name colour: live picker, remembered per browser, overridable with ?ink=hex
+  const INK_DEFAULT = "#52ffc5";
+  const inkPicker = document.getElementById("ink-picker");
+  const setInk = (hex, save) => {
+    document.documentElement.style.setProperty("--cover-ink", hex);
+    inkPicker.value = hex;
+    if (save) { try { localStorage.setItem("yir-ink-2", hex); } catch (_) {} }
+  };
+  let savedInk = null;
+  try { savedInk = localStorage.getItem("yir-ink-2"); } catch (_) {}
+  const urlInk = params.get("ink");
+  setInk(urlInk && /^[0-9a-f]{6}$/i.test(urlInk) ? "#" + urlInk : savedInk || INK_DEFAULT, false);
+  inkPicker.addEventListener("input", (e) => setInk(e.target.value, true));
+  document.getElementById("btn-ink-reset").addEventListener("click", () => setInk(INK_DEFAULT, true));
+
   window.addEventListener("resize", fit);
   if (params.get("clean")) document.body.classList.add("clean");
   document.fonts.ready.then(fit);

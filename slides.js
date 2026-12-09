@@ -8,7 +8,6 @@
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const total = (D.monthly || []).reduce((a, b) => a + b.km, 0);
 
-  const sig = () => `<footer class="sig"><span>${esc(D.runner.name)}</span><span class="sig__dot"></span><span>${D.year} Year in Running</span></footer>`;
   const kicker = (n, label) => `<p class="kicker anim"><span class="kicker__n">${String(n).padStart(2, "0")}</span><span class="kicker__c">:</span>${esc(label)}</p>`;
 
   const photo = (src, label, cls = "") =>
@@ -31,10 +30,10 @@
         <div class="frame">
           <p class="kicker anim"><span class="kicker__n">${esc(D.runner.handle)}</span></p>
           <div class="cover__title">
-            <h1 class="display cover__year anim" style="--d:1">${D.year}</h1>
-            <p class="display cover__sub anim" style="--d:2">Year <span class="accent-dark">:</span> in Running</p>
+            <p class="display cover__sub cover__name anim" style="--d:1">${esc(D.runner.firstName)}</p>
+            <h1 class="display cover__year anim" style="--d:2">${D.year}</h1>
+            <p class="display cover__sub anim" style="--d:3">Year in Running</p>
           </div>
-          ${sig()}
         </div>`,
     }),
 
@@ -59,7 +58,6 @@
               ${stat("Podiums", s.podiums, "", "stat--accent", 3)}
             </div>
             <p class="footnote anim" style="--d:6">${fmt(s.runs)} runs · ${fmt(s.hours)} hours on feet</p>
-            ${sig()}
           </div>`,
       };
     },
@@ -78,7 +76,6 @@
               <p class="chart-head__note">Biggest month: <b>${esc(peak.m)}</b> with ${fmt(peak.km)} km</p>
             </div>
             <div class="chart-wrap anim" style="--d:2">${lineChart(D.monthly, { ...c, dark: true })}</div>
-            ${sig()}
           </div>`,
       };
     },
@@ -99,7 +96,6 @@
               </li>`).join("")}
           </ol>
           <p class="badge anim" style="--d:8">Source: COROS</p>
-          ${sig()}
         </div>`,
     }),
 
@@ -121,7 +117,6 @@
                   <span class="race__tag">${r.result ? `<i class="tag tag--${r.result}">${tag[r.result]}</i>` : ""}</span>
                 </li>`).join("")}
             </ul>
-            ${sig()}
           </div>`,
       };
     },
@@ -144,7 +139,6 @@
               ${h.stats.map((s, i) => `<div class="hl__stat anim" style="--d:${i + 4}"><p class="stat__label">${esc(s.label)}</p><p class="display">${esc(s.value)}</p></div>`).join("")}
             </div>
           </div>
-          ${sig()}
         </div>`,
     }),
 
@@ -168,7 +162,6 @@
                 <p class="pcard__note">${esc(p.note)}</p>
               </article>`).join("")}
           </div>
-          ${sig()}
         </div>`,
     }),
 
@@ -186,7 +179,6 @@
                 <figcaption>${esc(m.name)}</figcaption>
               </figure>`).join("")}
           </div>
-          ${sig()}
         </div>`,
     }),
 

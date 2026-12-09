@@ -9,7 +9,7 @@ A slideshow recapping 2026 in running, styled like Spotify Wrapped. It is a stat
 ## Run
 
 ```sh
-python3 -m http.server 8765   # then open http://localhost:8765
+python3 serve.py   # then open http://localhost:8765 (no-cache; plain `python3 -m http.server 8765` also works but caches JS/CSS)
 ```
 
 Always serve it over HTTP, not `file://`. html-to-image has to fetch the fonts and images from the same origin, or PNG and video export break.
@@ -18,6 +18,7 @@ URL params:
 - `?format=web|reel|post#<1-based slide>` picks the format and the slide.
 - `&clean=1` hides the toolbar, counter and nav buttons.
 - `&still=1` turns off all entrance animations and the count-up. Use it for deterministic screenshots.
+- `&ink=<hex>` (no `#`) sets the colour of the name on the cover, overriding the toolbar picker. The picker sets `--cover-ink` on `:root` (default `#52FFC5`) and remembers it in `localStorage`.
 
 Keyboard shortcuts:
 - `←` / `→` / `Space`: move between slides
