@@ -102,6 +102,7 @@ body.clean .viewport { inset: 0; }
 }
 .progress span { flex: 1; height: 5px; border-radius: 5px; background: rgba(128,128,128,.35); overflow: hidden; }
 .progress i { display: block; height: 100%; width: 0; background: var(--orange); }
+.stage[data-slide="prs"] .progress i { background: var(--black); } /* orange slide: orange fill would vanish */
 .progress .done i { width: 100%; }
 .progress .now i { width: 100%; }
 .is-playing .progress .now i { width: 0; animation: fill var(--autoplay, 4.5s) linear forwards; }
@@ -202,10 +203,10 @@ body.clean .viewport { inset: 0; }
 .slide.is-active .anim { animation: rise .8s var(--ease) both; animation-delay: calc(var(--d, 0) * 90ms + 120ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 
-.slide.is-active .chart-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--ease) .5s forwards; }
-.slide.is-active .chart-area { opacity: 0; animation: fadein .8s ease 1.4s forwards; }
-.slide.is-active .chart .pt, .slide.is-active .chart .pt-label { opacity: 0; animation: fadein .4s ease forwards; animation-delay: calc(var(--i) * 110ms + 600ms); }
-@keyframes draw { to { stroke-dashoffset: 0; } }
+.chart .bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.slide.is-active .chart .bar { transform: scaleY(0); animation: grow .7s var(--ease) forwards; animation-delay: calc(var(--i) * 70ms + 400ms); }
+.slide.is-active .chart .pt-label { opacity: 0; animation: fadein .4s ease forwards; animation-delay: calc(var(--i) * 70ms + 900ms); }
+@keyframes grow { to { transform: none; } }
 @keyframes fadein { to { opacity: 1; } }
 
 .slide.is-active .splat { animation: splat 1s var(--ease) .2s both; transform-origin: 50% 50%; }
@@ -215,7 +216,6 @@ body.clean .viewport { inset: 0; }
 .no-anim .anim, .no-anim .chart *, .no-anim .splat {
   animation: none !important; opacity: 1 !important; transform: none !important;
 }
-.stage--capture .chart-line, .no-anim .chart-line { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
 .stage--capture .slide, .no-anim .slide { transition: none !important; }
 .stage--capture .progress { display: none; }
 
@@ -252,7 +252,7 @@ body.clean .viewport { inset: 0; }
 /* =========================================================================
    03 Monthly
    ========================================================================= */
-.chart-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.chart-head { display: flex; flex-direction: column; align-items: flex-start; gap: .35em; }
 .chart-head__note { font-size: var(--fs-body); color: rgba(255,255,255,.6); }
 .chart-head__note b { color: var(--orange); font-weight: 600; }
 .chart-wrap { margin-top: auto; }

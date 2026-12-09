@@ -27,13 +27,13 @@ window.YIR = {
     { m: "Oct", km: 248 }, { m: "Nov", km: 171 }, { m: "Dec", km: 52 },
   ],
 
-  /* Slide 4 — PRs (from COROS) */
+  /* Slide 4 — PRs. source feeds the "Source:" badge, grouped in this order */
   prs: [
-    { distance: "1K",       time: "3:24",    date: "Apr 2026", where: "Track session" },
-    { distance: "5K",       time: "19:48",   date: "Mar 2026", where: "Parkrun" },
-    { distance: "10K",      time: "41:12",   date: "May 2026", where: "City 10K" },
-    { distance: "Half",     time: "1:31:05", date: "Sep 2026", where: "Autumn Half" },
-    { distance: "Marathon", time: "3:18:40", date: "Oct 2026", where: "City Marathon" },
+    { distance: "1K",       time: "3:30",    date: "May 2026", where: "Track session",      source: "COROS" },
+    { distance: "5K",       time: "19:32",   date: "May 2026", where: "Road TT",            source: "COROS" },
+    { distance: "10K",      time: "40:56",   date: "Nov 2026", where: "YAPEIM RUN",         source: "Race results" },
+    { distance: "Half",     time: "1:29:55", date: "Mar 2026", where: "SPH Shanghai Half",  source: "Race results" },
+    { distance: "Marathon", time: "3:14:14", date: "Dec 2026", where: "Shanghai Marathon",  source: "Race results" },
   ],
 
   /* Slide 5 — races, Jan → Dec. result: "" | "podium" | "pacer" | "pr" */

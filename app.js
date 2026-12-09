@@ -78,6 +78,7 @@
       el.classList.toggle("done", k < i);
       el.classList.toggle("now", k === i);
     });
+    stage.dataset.slide = state.deck[i].key; /* lets CSS restyle shared chrome (progress bar) per slide */
     const active = stage.querySelector(".slide.is-active");
     if (active && !state.still) countUp(active);
     counter.textContent = `${i + 1} / ${n} · ${state.deck[i].label}`;

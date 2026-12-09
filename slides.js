@@ -3,7 +3,7 @@
 
 (function () {
   const D = window.YIR;
-  const { splatter, speedLines, lineChart } = window.Decor;
+  const { splatter, speedLines, barChart } = window.Decor;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const total = (D.monthly || []).reduce((a, b) => a + b.km, 0);
@@ -20,6 +20,13 @@
     web: { w: 1728, h: 600, fs: 24 },
     reel: { w: 920, h: 860, fs: 26 },
     post: { w: 920, h: 640, fs: 24 },
+  };
+
+  /* "COROS (1K, 5K) · Race results (10K, Half, Marathon)", grouped in data order */
+  const prSources = () => {
+    const groups = new Map();
+    D.prs.forEach((p) => groups.set(p.source, [...(groups.get(p.source) || []), p.distance]));
+    return [...groups].map(([src, ds]) => `${esc(src)} (${ds.map(esc).join(", ")})`).join(" · ");
   };
 
   const builders = {
@@ -75,7 +82,7 @@
               <h2 class="h1">${fmt(total)}<small>km</small></h2>
               <p class="chart-head__note">Biggest month: <b>${esc(peak.m)}</b> with ${fmt(peak.km)} km</p>
             </div>
-            <div class="chart-wrap anim" style="--d:2">${lineChart(D.monthly, { ...c, dark: true })}</div>
+            <div class="chart-wrap anim" style="--d:2">${barChart(D.monthly, { ...c, dark: true })}</div>
           </div>`,
       };
     },
@@ -85,8 +92,8 @@
       html: `
         <div class="deco deco--br">${splatter({ seed: 31, w: 700, h: 600, n: 260, color: "#000", angle: 30, opacity: 0.85 })}</div>
         <div class="frame">
-          ${kicker(3, "Personal records")}
-          <h2 class="h1 anim" style="--d:1">New<br/>PRs.</h2>
+          ${kicker(3, "PR")}
+          <h2 class="h1 anim" style="--d:1">Personal <br/>Records</h2>
           <ol class="pr-list">
             ${D.prs.map((p, i) => `
               <li class="pr anim" style="--d:${i + 2}">
@@ -95,7 +102,7 @@
                 <span class="pr__meta">${esc(p.where)}<br/>${esc(p.date)}</span>
               </li>`).join("")}
           </ol>
-          <p class="badge anim" style="--d:8">Source: COROS</p>
+          <p class="badge anim" style="--d:8">Source: ${prSources()}</p>
         </div>`,
     }),
 

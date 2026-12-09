@@ -45,7 +45,7 @@ Always pass `still=1`. Under `--virtual-time-budget`, the rAF-driven count-up st
 The scripts load in a fixed order as plain `<script>` tags, each attaching to `window`:
 
 1. **`data.js`** sets `window.YIR`. Every piece of content lives here: numbers, races, PRs, highlights, pacer races, medals and thanks. Content edits belong here, not in templates. Each `photo` field is a path under `photos/`, or `""` for a striped placeholder. A missing file falls back to the placeholder through `onerror`.
-2. **`decor.js`** sets `window.Decor`. It has SVG generators: `splatter`, `speedLines` and `lineChart` (monthly km). They use a seeded PRNG (mulberry32), so the decoration is identical in the web view, PNG export and video frames. Keep seeds fixed.
+2. **`decor.js`** sets `window.Decor`. It has SVG generators: `splatter`, `speedLines` and `barChart` (monthly km). They use a seeded PRNG (mulberry32), so the decoration is identical in the web view, PNG export and video frames. Keep seeds fixed.
 3. **`slides.js`** sets `window.Slides.buildDeck(formatName)`. It returns an ordered array of `{ key, label, theme, html }`.
    - `theme` is one of `light`, `dark`, `orange` or `image`, and maps to the `.theme-*` classes.
    - `highlights` expands to one slide per entry.
@@ -64,7 +64,7 @@ When adding a slide, check all three formats.
 
 ### Animation vs. export
 
-- Elements with `.anim` (staggered by the inline `--d` variable), the chart line and points, and `.splat` animate only inside `.slide.is-active`.
+- Elements with `.anim` (staggered by the inline `--d` variable), the chart bars and value labels, and `.splat` animate only inside `.slide.is-active`.
 - Exports render the slide offscreen in `#capture-host` inside a `.stage--capture` wrapper. CSS there forces every animated element to its final state, and `?still=1` adds `.no-anim` with the same effect. Any new animated element must be added to those override selectors, or it is captured mid-animation or invisible.
 - Count-up numbers already hold their final value in the HTML, and `countUp` animates them only on the live stage.
 
