@@ -179,7 +179,7 @@
         <div class="frame">
           ${kicker(7, "Hardware")}
           <h2 class="h1 anim" style="--d:1">${D.medals.length} medals.</h2>
-          <div class="medals">
+          <div class="medals" style="--n:${D.medals.length}">
             ${D.medals.map((m, i) => `
               <figure class="medal anim" style="--d:${i + 2}">
                 ${photo(m.photo, String(i + 1).padStart(2, "0"), "medal__img")}

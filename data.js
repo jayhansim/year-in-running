@@ -55,7 +55,7 @@ window.YIR = {
   highlights: [
     {
       race: "MAIWP Run", date: "Feb 8, 2026",
-      photo: "",            // e.g. "photos/highlights/maiwp.jpg"
+      photo: "photos/highlights/maiwp.jpg",
       tagline: "First podium (4th).",
       stats: [
         { label: "Finish", value: "1:27:01" },
@@ -65,7 +65,7 @@ window.YIR = {
     },
     {
       race: "Osaka Marathon", date: "Feb 22, 2026",
-      photo: "",
+      photo: "photos/highlights/osaka-marathon.jpg",
       tagline: "First sub-3:20.",
       stats: [
         { label: "Finish", value: "3:18:56" },
@@ -75,7 +75,7 @@ window.YIR = {
     },
     {
       race: "SPH Shanghai Half", date: "Mar 15, 2026",
-      photo: "",
+      photo: "photos/highlights/shanghai-half.jpg",
       tagline: "First sub-1:30.",
       stats: [
         { label: "Finish", value: "1:29:55" },
@@ -85,7 +85,7 @@ window.YIR = {
     },
     {
       race: "Merdeka Run", date: "Aug 23, 2026",
-      photo: "",
+      photo: "photos/highlights/merdeka.jpg",
       tagline: "Second podium. Arguably first local sub-1:30.",
       stats: [
         { label: "Finish", value: "1:28:07" },
@@ -95,7 +95,7 @@ window.YIR = {
     },
     {
       race: "KLSCM", date: "Oct 4, 2026",
-      photo: "",
+      photo: "photos/highlights/klscm.jpg",
       tagline: "Local PB.",
       stats: [
         { label: "Finish", value: "3:29:16" },
@@ -105,7 +105,7 @@ window.YIR = {
     },
     {
       race: "Shanghai Marathon", date: "Dec 6, 2026",
-      photo: "",
+      photo: "photos/highlights/shanghai-marathon.jpg",
       tagline: "First sub-3:15.",
       stats: [
         { label: "Finish", value: "3:14:14" },
@@ -122,16 +122,17 @@ window.YIR = {
     { race: "Charity 10K",    distance: "10K",   target: "50:00",   pace: "5:00", note: "Lots of first-timers" },
   ],
 
-  /* Slide 8 — medals. photo: path or "" for a placeholder */
+  /* Slide 8 — medals. photo: path under /photos (missing file → numbered placeholder) */
   medals: [
-    { name: "New Year Half", photo: "" },
-    { name: "Valentine 10K", photo: "" },
-    { name: "City 10K",      photo: "" },
-    { name: "Midsummer Half", photo: "" },
-    { name: "Night Run",     photo: "" },
-    { name: "Autumn Half",   photo: "" },
-    { name: "City Marathon", photo: "" },
-    { name: "Year-End Relay", photo: "" },
+    { name: "MAIWP Run",         photo: "photos/medals/maiwp.jpg" },
+    { name: "Osaka Marathon",    photo: "photos/medals/osaka-marathon.jpg" },
+    { name: "SPH Shanghai Half", photo: "photos/medals/shanghai-half.jpg" },
+    { name: "Merdeka Run",       photo: "photos/medals/merdeka.jpg" },
+    { name: "KLSCM",             photo: "photos/medals/klscm.jpg" },
+    { name: "Garmin Run",        photo: "photos/medals/garmin-run.jpg" },
+    { name: "KLHalf",            photo: "photos/medals/klhalf.jpg" },
+    { name: "YAPEIM Run",        photo: "photos/medals/yapeim.jpg" },
+    { name: "Shanghai Marathon", photo: "photos/medals/shanghai-marathon.jpg" },
   ],
 
   /* Slide 9 — thanks */
