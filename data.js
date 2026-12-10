@@ -115,11 +115,11 @@ window.YIR = {
     },
   ],
 
-  /* Slide 7 — pacing */
+  /* Slide 7 — pacing. The first entry with a photo is shown beside the cards (right on web, top on reel/post). */
   pacer: [
-    { race: "Midsummer Half", distance: "21.1K", target: "2:00:00", pace: "5:41", note: "Brought the 2-hour bus home" },
-    { race: "Harbour Half",   distance: "21.1K", target: "1:50:00", pace: "5:13", note: "Hot day, steady flag" },
-    { race: "Charity 10K",    distance: "10K",   target: "50:00",   pace: "5:00", note: "Lots of first-timers" },
+    { race: "Selangor HM",                distance: "10K",   target: "50:00",   pace: "5:00", date: "Jun 2026", photo: "photos/pacer/pacer.jpg" },
+    { race: "Ultron HM @ Putrajaya",      distance: "21.1K", target: "1:45:00", pace: "5:00", date: "Jul 2026" },
+    { race: "Ultron HM @ Shah Alam City", distance: "21.1K", target: "2:00:00", pace: "5:40", date: "Aug 2026" },
   ],
 
   /* Slide 8 — medals. photo: path under /photos (missing file → numbered placeholder) */

@@ -149,11 +149,18 @@
         </div>`,
     }),
 
-    pacer: () => ({
+    pacer: () => {
+      const shot = D.pacer.find((p) => p.photo);
+      return {
       theme: "dark",
       html: `
+        ${shot ? `<div class="pacer-bg">
+          ${photo(shot.photo, `photo · ${shot.race}`, "pacer-photo")}
+          <div class="pacer-shade"></div>
+          <p class="pacer-cap">${esc(shot.race)} · ${esc(shot.target)} bus</p>
+        </div>` : ""}
         <div class="deco deco--lines-t">${speedLines({ seed: 61, w: 1400, h: 300, n: 60, dir: -1, opacity: 0.5 })}</div>
-        <div class="frame">
+        <div class="frame${shot ? " frame--pacer-photo" : ""}">
           ${kicker(6, "New role unlocked")}
           <div class="pacer-head anim" style="--d:1">
             <p class="display pacer-x">×${D.pacer.length}</p>
@@ -166,11 +173,12 @@
                 <p class="pcard__pace display">${esc(p.pace)}<small>/km</small></p>
                 <p class="pcard__race">${esc(p.race)}</p>
                 <p class="pcard__meta">${esc(p.distance)} · target ${esc(p.target)}</p>
-                <p class="pcard__note">${esc(p.note)}</p>
+                <p class="pcard__note">${esc(p.date)}</p>
               </article>`).join("")}
           </div>
         </div>`,
-    }),
+      };
+    },
 
     medals: () => ({
       theme: "light",

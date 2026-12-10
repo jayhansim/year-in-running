@@ -333,6 +333,28 @@ body.clean .viewport { inset: 0; }
 .stage[data-format="post"] .pacer-cards { grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .stage[data-format="web"] .pacer-head { margin-top: 0; }
 .stage[data-format="web"] .lede { max-width: 48ch; }
+/* photo (from the first pacer entry with a photo): right column on web, top of the slide on reel/post */
+.pacer-bg { position: absolute; inset: 0; z-index: 0; }
+.pacer-photo { position: absolute; left: 0; right: 0; top: 0; height: 64%; }
+.pacer-photo img { object-position: 50% 20%; }
+.pacer-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 34%, #000 64%); }
+.pacer-cap {
+  position: absolute; right: var(--pad); top: var(--pad-t);
+  font-size: var(--fs-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  padding: .45em 1em; border-radius: var(--radius-pill); background: rgba(0,0,0,.55); color: var(--white);
+}
+.stage[data-format="reel"] .pacer-photo { height: 40%; }
+.stage[data-format="reel"] .pacer-photo img { object-position: 50% 12%; }
+.stage[data-format="reel"] .pacer-shade { background: linear-gradient(180deg, rgba(0,0,0,.55) 0, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 26%, #000 38%); }
+.stage[data-format="web"] .pacer-photo { left: 60%; height: auto; bottom: 0; }
+.stage[data-format="web"] .pacer-shade { background: linear-gradient(90deg, #000 60%, rgba(0,0,0,0) 68%); }
+.stage[data-format="web"] .pacer-cap { top: auto; bottom: var(--pad-b); }
+.pacer-bg ~ .deco--lines-t { display: none; }
+.stage[data-format="web"] .pacer-bg ~ .deco--lines-t { display: block; right: 40%; }
+.stage[data-format="web"] .frame--pacer-photo { padding-right: calc(40% + var(--pad)); }
+.stage[data-format="web"] .frame--pacer-photo .pacer-cards { grid-template-columns: 1fr; gap: 16px; }
+.stage[data-format="web"] .frame--pacer-photo .pcard { grid-template-columns: auto 1fr; column-gap: 1em; align-items: center; }
+.stage[data-format="web"] .frame--pacer-photo .pcard__pace { grid-row: span 3; }
 .pcard {
   border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-card);
   padding: calc(var(--fs-body) * .9); display: grid; gap: .3em;
@@ -343,7 +365,6 @@ body.clean .viewport { inset: 0; }
 .pcard__pace { font-size: calc(var(--fs-stat) * .5); color: var(--orange); }
 .pcard__race { font-size: var(--fs-body); font-weight: 600; }
 .pcard__meta, .pcard__note { font-size: calc(var(--fs-label) * .95); opacity: .6; }
-.stage[data-format="post"] .pcard__note { display: none; }
 
 /* =========================================================================
    08 Medals
