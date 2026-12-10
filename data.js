@@ -12,7 +12,7 @@ window.YIR = {
   summary: {
     distanceKm: 2026,      // total km
     trainingLoad: 48210,   // COROS total training load
-    races: 12,
+    races: 9,
     podiums: 3,
     // secondary line (optional)
     runs: 248,
@@ -36,42 +36,81 @@ window.YIR = {
     { distance: "Marathon", time: "3:14:14", date: "Dec 2026", where: "Shanghai Marathon",  source: "Race results" },
   ],
 
-  /* Slide 5 — races, Jan → Dec. result: "" | "podium" | "pacer" | "pr" */
+  /* Slide 5 — races, Jan → Dec.
+     result: "" | "podium" | "pacer" | "pr", or an array for several (["podium", "pr"]).
+     short: true marks a short course: an asterisk after the distance and a footnote. */
   races: [
-    { date: "Jan 18", name: "New Year Half",        distance: "21.1K", time: "1:38:22", result: "" },
-    { date: "Feb 22", name: "Valentine 10K",        distance: "10K",   time: "42:50",   result: "podium" },
-    { date: "Mar 14", name: "Spring Parkrun",       distance: "5K",    time: "19:48",   result: "pr" },
-    { date: "Apr 12", name: "Trail Series #1",      distance: "15K",   time: "1:21:04", result: "" },
-    { date: "May 03", name: "City 10K",             distance: "10K",   time: "41:12",   result: "pr" },
-    { date: "Jun 07", name: "Midsummer Half",       distance: "21.1K", time: "2:00:00", result: "pacer" },
-    { date: "Jul 19", name: "Night Run",            distance: "10K",   time: "44:01",   result: "podium" },
-    { date: "Aug 23", name: "Harbour Half",         distance: "21.1K", time: "1:50:00", result: "pacer" },
-    { date: "Sep 13", name: "Autumn Half",          distance: "21.1K", time: "1:31:05", result: "pr" },
-    { date: "Oct 18", name: "City Marathon",        distance: "42.2K", time: "3:18:40", result: "pr" },
-    { date: "Nov 15", name: "Charity 10K",          distance: "10K",   time: "50:00",   result: "pacer" },
-    { date: "Dec 06", name: "Year-End Relay",       distance: "5K",    time: "20:10",   result: "podium" },
+    { date: "Feb 08", name: "MAIWP Run",          distance: "21.1K", time: "1:27:01", result: "podium", short: true },
+    { date: "Feb 22", name: "Osaka Marathon",     distance: "42.2K", time: "3:18:56", result: "" },
+    { date: "Mar 15", name: "SPH Shanghai Half",  distance: "21.1K", time: "1:29:55", result: "pr" },
+    { date: "Aug 23", name: "Merdeka Run",        distance: "21.1K", time: "1:28:07", result: "podium", short: true },
+    { date: "Oct 04", name: "KLSCM",              distance: "42.2K", time: "3:29:16", result: "" },
+    { date: "Nov 01", name: "Garmin Run",         distance: "21.1K", time: "1:35:35", result: "" },
+    { date: "Nov 15", name: "KLHalf",             distance: "21.1K", time: "1:34:43", result: "" },
+    { date: "Nov 28", name: "YAPEIM Run",         distance: "10K",   time: "40:56",   result: ["podium", "pr"] },
+    { date: "Dec 06", name: "Shanghai Marathon",  distance: "42.2K", time: "3:14:14", result: "pr" },
   ],
 
   /* Slide 6 — race highlights (one slide each). photo: path under /photos or "" */
   highlights: [
     {
-      race: "City Marathon", date: "Oct 18, 2026",
-      photo: "",            // e.g. "photos/highlights/marathon.jpg"
-      tagline: "First sub-3:20.",
+      race: "MAIWP Run", date: "Feb 8, 2026",
+      photo: "",            // e.g. "photos/highlights/maiwp.jpg"
+      tagline: "First podium (4th).",
       stats: [
-        { label: "Finish", value: "3:18:40" },
-        { label: "Avg pace", value: "4:42/km" },
-        { label: "Placing", value: "Top 8%" },
+        { label: "Finish", value: "1:27:01" },
+        { label: "Placing", value: "4th" },
+        { label: "Distance", value: "21.1K*" },
       ],
     },
     {
-      race: "Autumn Half", date: "Sep 13, 2026",
+      race: "Osaka Marathon", date: "Feb 22, 2026",
       photo: "",
-      tagline: "Negative split, all the way.",
+      tagline: "First sub-3:20.",
       stats: [
-        { label: "Finish", value: "1:31:05" },
-        { label: "Avg pace", value: "4:19/km" },
-        { label: "2nd half", value: "−42s" },
+        { label: "Finish", value: "3:18:56" },
+        { label: "Avg pace", value: "4:43/km" },
+        { label: "Distance", value: "42.2K" },
+      ],
+    },
+    {
+      race: "SPH Shanghai Half", date: "Mar 15, 2026",
+      photo: "",
+      tagline: "First sub-1:30.",
+      stats: [
+        { label: "Finish", value: "1:29:55" },
+        { label: "Avg pace", value: "4:16/km" },
+        { label: "Distance", value: "21.1K" },
+      ],
+    },
+    {
+      race: "Merdeka Run", date: "Aug 23, 2026",
+      photo: "",
+      tagline: "Second podium. Arguably first local sub-1:30.",
+      stats: [
+        { label: "Finish", value: "1:28:07" },
+        { label: "Placing", value: "Podium" },
+        { label: "Distance", value: "21.1K*" },
+      ],
+    },
+    {
+      race: "KLSCM", date: "Oct 4, 2026",
+      photo: "",
+      tagline: "Local PB.",
+      stats: [
+        { label: "Finish", value: "3:29:16" },
+        { label: "Avg pace", value: "4:58/km" },
+        { label: "Distance", value: "42.2K" },
+      ],
+    },
+    {
+      race: "Shanghai Marathon", date: "Dec 6, 2026",
+      photo: "",
+      tagline: "First sub-3:15.",
+      stats: [
+        { label: "Finish", value: "3:14:14" },
+        { label: "Avg pace", value: "4:36/km" },
+        { label: "Distance", value: "42.2K" },
       ],
     },
   ],

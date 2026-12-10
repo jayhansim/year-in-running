@@ -284,18 +284,21 @@ body.clean .viewport { inset: 0; }
    ========================================================================= */
 .race-list { margin-top: auto; border-top: 2px solid var(--black); }
 .race {
-  display: grid; grid-template-columns: 5.2em 1fr 4.6em 5.2em 5.6em; align-items: center; gap: 16px;
+  display: grid; grid-template-columns: 5.2em 1fr 4.6em 5.2em; align-items: center; gap: 16px;
   font-size: var(--fs-body); padding: .6em 0; border-bottom: 1px solid var(--g100);
 }
 .race-list--dense .race { padding: .42em 0; }
 .stage[data-format="post"] .race-list--dense .race { font-size: calc(var(--fs-body) * .85); padding: .38em 0; }
-.stage[data-format="web"] .race-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; grid-auto-flow: column; grid-template-rows: repeat(6, auto); }
+.stage[data-format="web"] .race-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 6), auto); }
 .stage[data-format="web"] .race { font-size: 24px; }
+.stage[data-format="reel"] .race { grid-template-columns: 4.2em 1fr 3.8em 4.4em; gap: 12px; }
 .race__date { color: var(--g500); font-variant-numeric: tabular-nums; }
-.race__name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race__name { display: flex; align-items: center; gap: .4em; min-width: 0; font-weight: 600; }
+.race__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.race__name .tag { flex: none; }
 .race__dist { color: var(--g500); }
 .race__time { font-variant-numeric: tabular-nums; text-align: right; }
-.race__tag { text-align: right; }
+.race-note { margin-top: .8em; font-size: var(--fs-label); }
 .tag { font-style: normal; font-size: .68em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: .3em .8em; border-radius: var(--radius-pill); white-space: nowrap; }
 .tag--podium { background: var(--orange); color: var(--white); }
 .tag--pr { background: var(--black); color: var(--white); }

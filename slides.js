@@ -113,17 +113,17 @@
         html: `
           <div class="frame">
             ${kicker(4, "Race calendar")}
-            <h2 class="h1 anim" style="--d:1">${D.races.length} start lines.</h2>
-            <ul class="race-list ${D.races.length > 8 ? "race-list--dense" : ""}">
+            <h2 class="h1 anim" style="--d:1">${D.races.length}<br/>start<br/>lines.</h2>
+            <ul class="race-list ${D.races.length > 8 ? "race-list--dense" : ""}" style="--rows:${Math.ceil(D.races.length / 2)}">
               ${D.races.map((r, i) => `
                 <li class="race anim" style="--d:${Math.min(i + 2, 14)}">
                   <span class="race__date">${esc(r.date)}</span>
-                  <span class="race__name">${esc(r.name)}</span>
-                  <span class="race__dist">${esc(r.distance)}</span>
+                  <span class="race__name"><span class="race__title">${esc(r.name)}</span>${[].concat(r.result || []).map((t) => `<i class="tag tag--${t}">${tag[t]}</i>`).join("")}</span>
+                  <span class="race__dist">${esc(r.distance)}${r.short ? "*" : ""}</span>
                   <span class="race__time">${esc(r.time)}</span>
-                  <span class="race__tag">${r.result ? `<i class="tag tag--${r.result}">${tag[r.result]}</i>` : ""}</span>
                 </li>`).join("")}
             </ul>
+            ${D.races.some((r) => r.short) ? `<p class="footnote race-note anim" style="--d:14">* Short course</p>` : ""}
           </div>`,
       };
     },
