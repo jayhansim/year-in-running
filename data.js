@@ -56,7 +56,7 @@ window.YIR = {
     {
       race: "MAIWP Run", date: "Feb 8, 2026",
       photo: "photos/highlights/maiwp.jpg",
-      tagline: "First podium (4th).",
+      tagline: "First podium.",
       stats: [
         { label: "Finish", value: "1:27:01" },
         { label: "Placing", value: "4th" },
