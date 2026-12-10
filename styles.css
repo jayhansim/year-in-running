@@ -217,6 +217,7 @@ body.clean .viewport { inset: 0; }
   animation: none !important; opacity: 1 !important; transform: none !important;
 }
 .stage--capture .slide, .no-anim .slide { transition: none !important; }
+.stage--capture .medal__wrap::after, .no-anim .medal__wrap::after { display: none; }
 .stage--capture .progress { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -416,16 +417,36 @@ body.clean .viewport { inset: 0; }
 /* =========================================================================
    08 Medals
    ========================================================================= */
-/* flex + centred wrap so a short last row sits in the middle; --n (medal count) is set inline */
-.medals { --cols: 5; --gx: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px var(--gx); margin-top: auto; }
-.stage[data-format="web"] .medals { --cols: var(--n, 8); }
-.stage[data-format="reel"] .medals { --cols: 3; --gx: 28px; row-gap: 36px; }
-.medal { width: calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); min-width: 0; }
+/* flex + centred wrap so a short last row sits in the middle; --n (medal count) is set inline.
+   --ov is the overlap: each medal is widened by --ov and pulled in by half of it on both sides, so rows stay centred. */
+.medals { --cols: 5; --ov: 50px; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 28px; margin-top: auto; }
+.stage[data-format="web"] .medals { --cols: var(--n, 8); --ov: 64px; }
+.stage[data-format="reel"] .medals, .stage[data-format="post"] .medals { --ov: 40px; padding-inline: 24px; }
+.medal { width: calc(100% / var(--cols) + var(--ov)); margin: 0 calc(var(--ov) / -2); min-width: 0; }
 .medal { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-.medal__img { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--orange); }
-.medal__img.photo--missing { background: var(--g50); }
+.medal__img img { filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+/* transparent tall cutouts (ribbon + medal): no frame, bottoms aligned */
+.medal__img { width: 100%; aspect-ratio: 1 / 1.9; background: none; }
+/* every medal renders at the slot's full height (files are all 800px tall); wider ones spill sideways into the overlap */
+.medal__img { overflow: visible; }
+.medal__wrap { position: absolute; top: 0; left: 50%; height: 100%; transform: translateX(-50%); }
+.medal__wrap img { height: 100%; width: auto; max-width: none; }
+/* shine: a light band masked by the medal PNG itself, swept once the medals have risen in, then every few seconds */
+.medal__wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.25) 45%, rgba(255,255,255,.95) 50%, rgba(255,255,255,.25) 55%, transparent 60%) no-repeat;
+  background-size: 300% 100%; background-position: 100% 0; mix-blend-mode: overlay;
+  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
+}
+.slide.is-active .medal__wrap::after { animation: shine 5s ease-in-out infinite; animation-delay: calc(1s + (var(--d, 2) - 2) * 120ms); }
+@keyframes shine {
+  0%   { opacity: 1; background-position: 100% 0; }
+  24%  { opacity: 1; background-position: 0% 0; }
+  25%, 100% { opacity: 0; background-position: 0% 0; }
+}
+.medal__img.photo--missing { background: var(--g50); border-radius: 12px; }
 .medal__img .photo__ph { color: var(--orange); border: 0; font-family: var(--display); font-size: calc(var(--fs-h1) * .4); letter-spacing: 0; }
-.medal figcaption { font-size: calc(var(--fs-label) * .9); font-weight: 500; line-height: 1.25; }
+.medal figcaption { font-size: calc(var(--fs-label) * .9); font-weight: 500; line-height: 1.25; max-width: calc(100% - var(--ov) - 8px); }
 
 /* =========================================================================
    09 Thanks

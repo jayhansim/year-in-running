@@ -8,6 +8,10 @@
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const total = (D.monthly || []).reduce((a, b) => a + b.km, 0);
 
+  /* medal cutout: the img sits in a wrap that shrinks to its size, so the wrap's ::after shine can be masked by the same PNG */
+  const medalImg = (src, label) => src
+    ? `<div class="photo medal__img"><span class="medal__wrap" style="--m:url('${esc(src)}')"><img src="${esc(src)}" alt="" onerror="this.closest('.photo').classList.add('photo--missing');this.parentNode.remove()"/></span><span class="photo__ph">${esc(label)}</span></div>`
+    : `<div class="photo photo--missing medal__img"><span class="photo__ph">${esc(label)}</span></div>`;
   const kicker = (n, label) => `<p class="kicker anim"><span class="kicker__n">${String(n).padStart(2, "0")}</span><span class="kicker__c">:</span>${esc(label)}</p>`;
 
   const photo = (src, label, cls = "") =>
@@ -237,11 +241,11 @@
         <div class="deco deco--bl">${splatter({ seed: 71, w: 700, h: 500, n: 200, angle: 15 })}</div>
         <div class="frame">
           ${kicker(9, "Hardware")}
-          <h2 class="h1 anim" style="--d:1">${D.medals.length} medals.</h2>
+          <h2 class="h1 anim" style="--d:1">Hard-earned medals.</h2>
           <div class="medals" style="--n:${D.medals.length}">
             ${D.medals.map((m, i) => `
               <figure class="medal anim" style="--d:${i + 2}">
-                ${photo(m.photo, String(i + 1).padStart(2, "0"), "medal__img")}
+                ${medalImg(m.photo, String(i + 1).padStart(2, "0"))}
                 <figcaption>${esc(m.name)}</figcaption>
               </figure>`).join("")}
           </div>

@@ -166,15 +166,15 @@ window.YIR = {
 
   /* Slide 10 — medals. photo: path under /photos (missing file → numbered placeholder) */
   medals: [
-    { name: "MAIWP Run",         photo: "photos/medals/maiwp.jpg" },
-    { name: "Osaka Marathon",    photo: "photos/medals/osaka-marathon.jpg" },
-    { name: "SPH Shanghai Half", photo: "photos/medals/shanghai-half.jpg" },
-    { name: "Merdeka Run",       photo: "photos/medals/merdeka.jpg" },
-    { name: "KLSCM",             photo: "photos/medals/klscm.jpg" },
-    { name: "Garmin Run",        photo: "photos/medals/garmin-run.jpg" },
-    { name: "KLHalf",            photo: "photos/medals/klhalf.jpg" },
-    { name: "YAPEIM Run",        photo: "photos/medals/yapeim.jpg" },
-    { name: "Shanghai Marathon", photo: "photos/medals/shanghai-marathon.jpg" },
+    { name: "MAIWP Run",         photo: "photos/medals/maiwp.png" },
+    { name: "Osaka Marathon",    photo: "photos/medals/osaka-marathon.png" },
+    { name: "SPH Shanghai Half", photo: "photos/medals/shanghai-half.png" },
+    { name: "Merdeka Run",       photo: "photos/medals/merdeka.png" },
+    { name: "KLSCM",             photo: "photos/medals/klscm.png" },
+    { name: "Garmin Run",        photo: "photos/medals/garmin-run.png" },
+    { name: "KLHalf",            photo: "photos/medals/klhalf.png" },
+    { name: "YAPEIM Run",        photo: "photos/medals/yapeim.png" },
+    { name: "Shanghai Marathon", photo: "photos/medals/shanghai-marathon.png" },
   ],
 
   /* Slide 11 — thanks */
