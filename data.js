@@ -179,9 +179,10 @@ window.YIR = {
 
   /* Slide 11 — thanks */
   thanks: {
-    club: "Your Running Club",
-    message: "Every early alarm was easier because of you.",
-    friends: ["Friend A", "Friend B", "Friend C", "Friend D", "Friend E", "Friend F", "Friend G"],
-    signoff: "May the pace be with you.",
+    title: ["A year of", "*grit* and", "*gratitude*."],   // one entry per line; *word* = orange accent
+    message: "Thanks to my friends that supported me along the way! And many thanks to Wind Runners, couldn't have done it without y'all! Let's go!",
+    friends: [],   // optional chips; the repo is public, so names are left out
+    signoff: "",   // optional closing line
+    photo: "photos/thankyou/wind-runners.jpg",   // group photo along the bottom
   },
 };

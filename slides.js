@@ -255,18 +255,16 @@
     thanks: () => ({
       theme: "dark",
       html: `
-        <div class="bg bg--band"><img src="assets/img/header-bg.jpg" alt=""/></div>
+        ${D.thanks.photo ? `<div class="bg bg--band"><img src="${esc(D.thanks.photo)}" alt=""/></div>` : ""}
         <div class="frame">
-          ${kicker(10, "Thank you")}
-          <div class="thanks">
-            <p class="thanks__to anim" style="--d:1">To</p>
-            <h2 class="h1 anim" style="--d:2">${esc(D.thanks.club)}</h2>
+          <div class="thanks thanks--center">
+            <h2 class="h1 anim" style="--d:2">${[].concat(D.thanks.title).map((l) => esc(l).replace(/\*([^*]+)\*/g, '<span class="accent">$1</span>')).join(" <br/>")}</h2>
             <p class="lede anim" style="--d:3">${esc(D.thanks.message)}</p>
-            <ul class="chips">
+            ${(D.thanks.friends || []).length ? `<ul class="chips">
               ${D.thanks.friends.map((f, i) => `<li class="chip anim" style="--d:${i + 4}">${esc(f)}</li>`).join("")}
-            </ul>
+            </ul>` : ""}
           </div>
-          <p class="display signoff anim" style="--d:9">${esc(D.thanks.signoff).replace(":", '<span class="accent">:</span>')}</p>
+          ${D.thanks.signoff ? `<p class="display signoff anim" style="--d:9">${esc(D.thanks.signoff).replace(":", '<span class="accent">:</span>')}</p>` : ""}
         </div>`,
     }),
   };

@@ -451,19 +451,31 @@ body.clean .viewport { inset: 0; }
 /* =========================================================================
    09 Thanks
    ========================================================================= */
-.bg--band { top: auto; height: 32%; }
-.stage[data-format="reel"] .bg--band { height: 22%; }
-.bg--band img { object-position: 85% 100%; }
-.bg--band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #000, rgba(0,0,0,0) 45%); z-index: 1; }
+/* group photo along the bottom; --band is its height, and the text is centred in the space above it */
+.slide[data-key="thanks"] { --band: 640px; }
+.stage[data-format="post"] .slide[data-key="thanks"] { --band: 46%; }
+.stage[data-format="reel"] .slide[data-key="thanks"] { --band: 620px; }
+.bg--band { top: auto; height: var(--band); }
+/* reel: lift the photo above the area Instagram covers with its caption */
+.stage[data-format="reel"] .bg--band { bottom: 240px; }
+.bg--band img { object-position: 50% 70%; }
+.bg--band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #000, rgba(0,0,0,0) 30%); z-index: 1; }
+.stage[data-format="reel"] .bg--band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #000, rgba(0,0,0,0) 18%); z-index: 1; }
+.slide[data-key="thanks"] .frame { justify-content: center; padding-bottom: calc(var(--band) + 24px); }
+.stage[data-format="web"] .slide[data-key="thanks"] .frame { padding-bottom: calc(640px + 8px); }
+/* web: one-line title so the photo can take more of the height */
+.stage[data-format="web"] .thanks--center .h1 { font-size: 104px; }
+.stage[data-format="web"] .thanks--center .h1 br { display: none; }
+.stage[data-format="web"] .thanks--center .lede { max-width: 60ch; }
+.stage[data-format="post"] .slide[data-key="thanks"] .frame { padding-bottom: calc(621px + 24px); }
+.stage[data-format="reel"] .slide[data-key="thanks"] .frame { padding-bottom: calc(620px + 240px + 24px); }
 .thanks { display: flex; flex-direction: column; gap: calc(var(--fs-body) * .6); margin-top: auto; }
-.thanks__to { font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); font-weight: 600; }
+.thanks--center { margin: 0; align-items: center; text-align: center; }
+.thanks--center .lede { max-width: 34ch; }
 .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: calc(var(--fs-body) * .4); }
+.thanks--center .chips { justify-content: center; }
 .chip { font-size: var(--fs-body); padding: .45em 1.05em; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,.28); }
-.signoff { font-size: calc(var(--fs-h1) * .5); margin-top: auto; margin-bottom: 32%; }
-.stage[data-format="reel"] .signoff { margin-bottom: 0; }
-.stage[data-format="reel"] .thanks { margin-top: 0; }
-.stage[data-format="reel"] .slide[data-key="thanks"] .frame { justify-content: center; }
-.stage[data-format="reel"] .slide[data-key="thanks"] .frame > .kicker { position: absolute; top: var(--pad-t); }
+.signoff { font-size: calc(var(--fs-h1) * .5); text-align: center; }
 
 /* =========================================================================
    Per-format tweaks
