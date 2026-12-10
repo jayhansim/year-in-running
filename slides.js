@@ -206,12 +206,37 @@
       };
     },
 
+    brands: () => {
+      const B = D.brands;
+      const top = B.list.slice(0, B.show);
+      const max = Math.max(...top.map((x) => x.km));
+      const km = (n) => n.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      return {
+        theme: "dark",
+        html: `
+          <div class="deco deco--lines-t">${speedLines({ seed: 83, w: 1400, h: 300, n: 60, dir: 1, opacity: 0.5 })}</div>
+          <div class="frame brands">
+            ${kicker(8, "Shoe brand")}
+            <h2 class="h1 anim" style="--d:1">Most used <br/><span class="accent">brands.</span></h2>
+            <ol class="brand-list">
+              ${top.map((x, i) => `
+                <li class="brand anim" style="--d:${Math.min(i + 2, 12)};--k:${(x.km / max).toFixed(3)}">
+                  <span class="brand__name">${esc(x.name)}</span>
+                  <span class="brand__meta">${x.pairs} ${x.pairs === 1 ? "pair" : "pairs"} · ${km(x.km)} km</span>
+                  <span class="brand__share display">${(x.km / B.totalKm * 100).toFixed(1)}<small>%</small></span>
+                </li>`).join("")}
+            </ol>
+            ${B.fact ? `<p class="footnote brands__note anim" style="--d:13">${esc(B.fact)}</p>` : ""}
+          </div>`,
+      };
+    },
+
     medals: () => ({
       theme: "light",
       html: `
         <div class="deco deco--bl">${splatter({ seed: 71, w: 700, h: 500, n: 200, angle: 15 })}</div>
         <div class="frame">
-          ${kicker(8, "Hardware")}
+          ${kicker(9, "Hardware")}
           <h2 class="h1 anim" style="--d:1">${D.medals.length} medals.</h2>
           <div class="medals" style="--n:${D.medals.length}">
             ${D.medals.map((m, i) => `
@@ -228,7 +253,7 @@
       html: `
         <div class="bg bg--band"><img src="assets/img/header-bg.jpg" alt=""/></div>
         <div class="frame">
-          ${kicker(9, "Thank you")}
+          ${kicker(10, "Thank you")}
           <div class="thanks">
             <p class="thanks__to anim" style="--d:1">To</p>
             <h2 class="h1 anim" style="--d:2">${esc(D.thanks.club)}</h2>
@@ -254,6 +279,7 @@
     D.highlights.forEach((h, i) => push(`highlight-${i + 1}`, `Highlight ${i + 1}`, builders.highlight(formatName, h, i)));
     push("pacer", "Pacer", builders.pacer(formatName));
     push("shoes", "Shoes", builders.shoes(formatName));
+    push("brands", "Brands", builders.brands(formatName));
     push("medals", "Medals", builders.medals(formatName));
     push("thanks", "Thanks", builders.thanks(formatName));
     return deck;

@@ -141,7 +141,30 @@ window.YIR = {
     ],
   },
 
-  /* Slide 9 — medals. photo: path under /photos (missing file → numbered placeholder) */
+  /* Slide 9 — shoe brands. Top entries of `list` are shown (show), share is km / totalKm.
+     totalKm and pairs/brands totals cover every shoe logged, not only the ones shown. */
+  brands: {
+    show: 10,
+    fact: "Chinese brands made up 56% of total mileage, a jump from 29% in 2025.",
+    totalKm: 3157.1,
+    pairs: 27,
+    list: [
+      { name: "ASICS",       pairs: 5, km: 806.9 },
+      { name: "Li-Ning",     pairs: 3, km: 581.5 },
+      { name: "Bmai",        pairs: 4, km: 418.7 },
+      { name: "Adidas",      pairs: 5, km: 417.2 },
+      { name: "Anta",        pairs: 1, km: 231.0 },
+      { name: "361",         pairs: 1, km: 170.3 },
+      { name: "Qiaodan",     pairs: 2, km: 150.0 },
+      { name: "Dynafish",    pairs: 1, km: 142.9 },
+      { name: "PUMA",        pairs: 1, km: 112.5 },
+      { name: "Xtep",        pairs: 2, km: 68.1 },
+      { name: "New Balance", pairs: 1, km: 48.0 },
+      { name: "Nike",        pairs: 1, km: 10.0 },
+    ],
+  },
+
+  /* Slide 10 — medals. photo: path under /photos (missing file → numbered placeholder) */
   medals: [
     { name: "MAIWP Run",         photo: "photos/medals/maiwp.jpg" },
     { name: "Osaka Marathon",    photo: "photos/medals/osaka-marathon.jpg" },
@@ -154,7 +177,7 @@ window.YIR = {
     { name: "Shanghai Marathon", photo: "photos/medals/shanghai-marathon.jpg" },
   ],
 
-  /* Slide 10 — thanks */
+  /* Slide 11 — thanks */
   thanks: {
     club: "Your Running Club",
     message: "Every early alarm was easier because of you.",
