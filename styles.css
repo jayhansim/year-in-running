@@ -367,6 +367,33 @@ body.clean .viewport { inset: 0; }
 .pcard__meta, .pcard__note { font-size: calc(var(--fs-label) * .95); opacity: .6; }
 
 /* =========================================================================
+   07b Shoes
+   ========================================================================= */
+.shoes__body { display: flex; flex-direction: column; gap: calc(var(--fs-body) * .9); min-width: 0; height: 100%; }
+.shoe-list { list-style: none; margin: auto 0 0; padding: 0; border-top: 1px solid rgba(0,0,0,.12); }
+.shoe {
+  --th: 3.4em; position: relative; display: grid; grid-template-columns: var(--th) 1fr auto; align-items: center; column-gap: .7em;
+  padding: .45em 0 .55em; border-bottom: 1px solid rgba(0,0,0,.12); font-size: var(--fs-body);
+}
+.shoe::after { content: ""; position: absolute; left: calc(var(--th) + .7em); bottom: -1px; height: 3px; width: calc((100% - var(--th) - .7em) * var(--k)); background: var(--orange); }
+.shoe__img { width: var(--th); aspect-ratio: 2 / 1; background: none; }
+.shoe__img.photo--missing { background: var(--g50); border-radius: .35em; }
+.shoe__img img { object-fit: contain; }
+.shoe__name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shoe__km { font-family: var(--display); font-size: 1.25em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.shoe__km small { font-family: var(--sans); font-size: .55em; font-weight: 500; margin-left: .2em; opacity: .6; }
+.shoe:first-child .shoe__km { color: var(--orange); }
+.shoes__fact { font-size: calc(var(--fs-body) * .9); line-height: 1.35; opacity: .75; }
+.shoes__fact b { color: var(--orange); font-weight: 700; }
+/* web: two columns of five */
+.stage[data-format="web"] .shoe-list { display: grid; grid-template-rows: repeat(5, auto); grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: 64px; }
+.stage[data-format="web"] .shoe:nth-child(6) { border-top: 0; }
+.stage[data-format="web"] .shoe-list { border-top: 0; }
+.stage[data-format="web"] .shoe { --th: 4.2em; padding: .6em 0 .7em; }
+.stage[data-format="reel"] .shoe { font-size: calc(var(--fs-body) * .92); padding: .5em 0 .6em; }
+.stage[data-format="post"] .shoe { --th: 4em; font-size: calc(var(--fs-body) * .95); padding: .5em 0 .6em; }
+
+/* =========================================================================
    08 Medals
    ========================================================================= */
 /* flex + centred wrap so a short last row sits in the middle; --n (medal count) is set inline */

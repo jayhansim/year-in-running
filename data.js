@@ -122,7 +122,26 @@ window.YIR = {
     { race: "Ultron HM @ Shah Alam City", distance: "21.1K", target: "2:00:00", pace: "5:40", date: "Aug 2026" },
   ],
 
-  /* Slide 8 — medals. photo: path under /photos (missing file → numbered placeholder) */
+  /* Slide 8 — shoe rotation (top shoes by distance).
+     yearKm is the year's total, used for the fun fact under the list.
+     photo: square thumbnail beside the name (missing file → plain placeholder). */
+  shoes: {
+    yearKm: 3214.5,
+    list: [
+      { name: "ASICS Megablast",    km: 388.4, photo: "photos/shoes/asics-megablast.png" },
+      { name: "Li-Ning RH9P",       km: 361.2, photo: "photos/shoes/lining-rh9p.png" },
+      { name: "Bmai JT Fly",        km: 272.8, photo: "photos/shoes/bmai-jt-fly.png" },
+      { name: "Anta Zone 2",        km: 231.0, photo: "photos/shoes/anta-zone-2.png" },
+      { name: "Adidas EVO SL",      km: 209.9, photo: "photos/shoes/adidas-evo-sl.png" },
+      { name: "ASICS Novablast 5",  km: 194.5, photo: "photos/shoes/asics-novablast-5.png" },
+      { name: "361 Mega3 Pro",      km: 170.3, photo: "photos/shoes/361-mega3-pro.png" },
+      { name: "Li-Ning Feidian 6E", km: 167.4, photo: "photos/shoes/lining-feidian-6e.png" },
+      { name: "Dynafish Xiaonian",  km: 142.9, photo: "photos/shoes/dynafish-xiaonian.png" },
+      { name: "ASICS Superblast 2", km: 130.3, photo: "photos/shoes/asics-superblast-2.png" },
+    ],
+  },
+
+  /* Slide 9 — medals. photo: path under /photos (missing file → numbered placeholder) */
   medals: [
     { name: "MAIWP Run",         photo: "photos/medals/maiwp.jpg" },
     { name: "Osaka Marathon",    photo: "photos/medals/osaka-marathon.jpg" },
@@ -135,7 +154,7 @@ window.YIR = {
     { name: "Shanghai Marathon", photo: "photos/medals/shanghai-marathon.jpg" },
   ],
 
-  /* Slide 9 — thanks */
+  /* Slide 10 — thanks */
   thanks: {
     club: "Your Running Club",
     message: "Every early alarm was easier because of you.",
