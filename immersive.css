@@ -55,7 +55,7 @@ ul, ol { list-style: none; }
 .tk use { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .tk__ghost { stroke-width: .35cqw; opacity: .22; stroke-dasharray: 1.4cqw 1.6cqw; }
 .tk__line {
-  stroke-width: 1.3cqw;
+  stroke-width: 0.8cqw;
   stroke-dasharray: calc(var(--drawn, 0) * 1px) calc(var(--len, 0) * 1px + 100px);
 }
 .tk--orange { color: var(--orange); }
