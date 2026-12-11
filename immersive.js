@@ -347,15 +347,23 @@
   const NS = "http://www.w3.org/2000/svg";
   let geo = null; // { len, anchors: [{ len, y }], path }
 
+  // Layout position relative to the reel, ignoring CSS transforms. Reveal offsets
+  // ([data-r] translateY) and medal swings must not shift the waypoints, or the line
+  // misses the pins once the elements settle.
+  function layoutBox(el) {
+    let x = 0, y = 0, n = el;
+    while (n && n !== reel) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return { left: x, top: y, right: x + el.offsetWidth, bottom: y + el.offsetHeight, width: el.offsetWidth, height: el.offsetHeight };
+  }
+
   function waypoints() {
-    const base = reel.getBoundingClientRect();
     return [...host.querySelectorAll("[data-tp]")].map((el) => {
-      const r = el.getBoundingClientRect();
+      const r = layoutBox(el);
       const m = el.dataset.tp;
       let x = r.left + r.width / 2, y = r.top + r.height / 2;
       if (m === "l") x = r.left; else if (m === "r") x = r.right;
       else if (m === "t") y = r.top; else if (m === "b") y = r.bottom;
-      return [x - base.left, y - base.top];
+      return [x, y];
     }).filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 2);
   }
 
