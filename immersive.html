@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>2026 · Year in Running (immersive)</title>
+  <link rel="stylesheet" href="immersive.css" />
+</head>
+<body>
+  <!-- Blurred backdrop outside the 9:16 column on wide screens -->
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <!-- The 9:16 column. Scenes are injected by immersive.js; #track is drawn over them. -->
+  <main class="reel" id="reel">
+    <div class="hud" id="hud" aria-hidden="true">
+      <div class="hud__bar"><span id="hud-fill"></span></div>
+      <p class="hud__row"><span class="hud__label" id="hud-label">Start</span><span class="hud__km"><b id="hud-km">0</b> km</span></p>
+    </div>
+    <div id="scenes"></div>
+    <svg class="track" id="track" aria-hidden="true"></svg>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="decor.js"></script>
+  <script src="immersive.js"></script>
+</body>
+</html>

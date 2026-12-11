@@ -88,3 +88,12 @@ The look mirrors the user's site, jay-han.com/pace-calculator:
 - **Fonts:** the display font Cafe24PROUP and the body font Geist, both self-hosted in `assets/fonts/`.
 - **Images:** `assets/img/header-bg.jpg` and `footer-bg.jpg` come from that site.
 - **Visual language:** thin divider lines, pill shapes, and splatter or speed-line decoration.
+
+## Immersive version (`immersive.html`, branch `immersive-slide`)
+
+A second take, 9:16 only, as one long scroll instead of a slide player. It reuses `data.js` (and `Decor` from `decor.js`) but has its own `immersive.js` and `immersive.css`. Open `http://localhost:8765/immersive.html` (`?still=1` shows everything in its final state; `&ink=<hex>` works as on the deck).
+
+- Everything is sized in `cqw` of the `.reel` column (`width: min(100vw, 100svh * 9/16)`), so it scales to any window.
+- A second accent, lane blue `--blue: #2B47FF`, sits next to the orange. `brands[].cn` marks Chinese brands, which are blue in the brand lap.
+- **The track line:** every `[data-tp]` element is a waypoint, and the line passes through them in DOM order (`data-tp="l|r|t|b"` picks an edge). Edit waypoints by moving those elements, not by editing coordinates in JS. The path is Catmull-Rom with clamped control points, so it never loops back up. It is drawn up to the point at 62% of the viewport height (`HEAD`).
+- Each scene's `data-line` (orange | white | black) sets the line colour over that scene. The colour is applied with per-colour clip paths.

@@ -1,0 +1,317 @@
+/* =========================================================================
+   Immersive 9:16 scroll version. Same tokens as styles.css, plus a second
+   accent: "lane blue", the colour of a Mondo track, to contrast the orange.
+   Everything is sized in cqw of the 9:16 column (1cqw ≈ 10.8px at 1080 wide).
+   ========================================================================= */
+@font-face { font-family: "Cafe24PROUP"; src: url(assets/fonts/Cafe24PROUP.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Geist"; src: url(assets/fonts/Geist-latin.woff2) format("woff2-variations"); font-weight: 100 900; font-display: block; }
+
+:root {
+  --orange: #FE4A00;
+  --blue: #2B47FF;
+  --black: #000;
+  --white: #fff;
+  --cover-ink: #FFD08F;
+  --g100: #eeeeee;
+  --g300: #c9c9c9;
+  --g400: #999999;
+  --g600: #555555;
+  --display: "Cafe24PROUP", "Geist", serif;
+  --sans: "Geist", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --pad: 7cqw;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #0a0a0a; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { margin: 0; background: #0a0a0a; color: var(--white); font-family: var(--sans); font-weight: 450; -webkit-font-smoothing: antialiased; }
+p, h1, h2, h3, ol, ul, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.display { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+.hi { color: var(--orange); }
+.blue { color: var(--blue); }
+
+/* backdrop outside the column on wide screens */
+.backdrop {
+  position: fixed; inset: 0; z-index: 0;
+  background: radial-gradient(60% 50% at 50% 40%, rgba(254,74,0,.18), transparent 70%), #0a0a0a;
+}
+
+/* the 9:16 column */
+.reel {
+  position: relative; z-index: 1;
+  width: min(100vw, calc(100svh * 9 / 16));
+  margin: 0 auto;
+  container-type: inline-size;
+  overflow-x: clip;
+  box-shadow: 0 0 120px rgba(0,0,0,.6);
+}
+
+/* =========================================================================
+   Track line
+   ========================================================================= */
+.track { position: absolute; left: 0; top: 0; width: 100%; z-index: 6; pointer-events: none; overflow: visible; }
+.tk use { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.tk__ghost { stroke-width: .35cqw; opacity: .22; stroke-dasharray: 1.4cqw 1.6cqw; }
+.tk__line {
+  stroke-width: 1.3cqw;
+  stroke-dasharray: calc(var(--drawn, 0) * 1px) calc(var(--len, 0) * 1px + 100px);
+}
+.tk--orange { color: var(--orange); }
+.tk--white  { color: var(--white); }
+.tk--black  { color: var(--black); }
+.runner__dot  { fill: var(--white); stroke: var(--black); stroke-width: 4; }
+.runner__halo { fill: var(--orange); opacity: .75; }
+
+/* HUD: sticks to the top of the column, takes no space */
+.hud { position: sticky; top: 0; z-index: 20; height: 0; pointer-events: none; }
+.hud__bar, .hud__row { position: absolute; left: var(--pad); right: var(--pad); }
+.hud__bar { top: 5cqw; height: .6cqw; border-radius: 1cqw; background: rgba(128,128,128,.35); overflow: hidden; }
+.hud__bar span { display: block; height: 100%; width: 0; background: var(--orange); }
+.hud__row { mix-blend-mode: difference; top: 7.4cqw; display: flex; justify-content: space-between; font-size: 2.6cqw; letter-spacing: .06em; text-transform: uppercase; color: var(--white); transition: color .3s; }
+.hud__km b { font-variant-numeric: tabular-nums; font-weight: 650; }
+.reel[data-tone="light"] .hud__bar span { background: var(--black); }
+body.clean .hud { display: none; }
+
+/* =========================================================================
+   Scene base + reveal
+   ========================================================================= */
+.scene { position: relative; min-height: 100svh; padding: 20cqw var(--pad) 18cqw; overflow: hidden; }
+.tp { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+[data-r] { opacity: 0; transform: translateY(5cqw); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 110ms); }
+[data-r].in { opacity: 1; transform: none; }
+body.still [data-r], body.still [data-r] * { transition: none !important; animation: none !important; }
+
+.kicker { display: flex; align-items: baseline; gap: 1.2cqw; font-size: 3cqw; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4cqw; }
+.kicker__n { font-variant-numeric: tabular-nums; }
+.kicker__c { color: var(--orange); }
+.h1 { font-size: 13cqw; line-height: .95; }
+.lede { font-size: 3.8cqw; line-height: 1.35; margin-top: 4cqw; max-width: 72cqw; }
+.pill { display: inline-block; padding: 1.2cqw 3cqw; border-radius: 10cqw; border: .25cqw solid currentColor; font-size: 3cqw; font-weight: 550; }
+.source { margin-top: 6cqw; font-size: 2.6cqw; opacity: .7; }
+.fact { margin-top: 6cqw; font-size: 3.4cqw; line-height: 1.4; max-width: 80cqw; }
+.fact b { color: var(--orange); }
+.deco { position: absolute; pointer-events: none; }
+.deco svg { width: 100%; height: auto; display: block; }
+.is-missing { visibility: hidden; }
+
+/* =========================================================================
+   01 Cover
+   ========================================================================= */
+.scene--cover { background: var(--black); display: flex; flex-direction: column; justify-content: center; padding-top: 22cqw; padding-bottom: 50cqw; }
+.cover__bg { position: absolute; inset: 0; }
+.cover__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .55; filter: saturate(1.1); }
+.cover__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.65) 55%, #000 100%); }
+.cover__in { position: relative; }
+.cover__name { color: var(--cover-ink); font-size: 11cqw; margin-top: 5cqw; }
+.cover__year { font-size: 44cqw; line-height: .78; margin: 2cqw 0 0 -1.5cqw; }
+.cover__year span { display: block; }
+.cover__year span:last-child { color: var(--orange); }
+.cover__sub { font-size: 9cqw; margin-top: 4cqw; }
+.startline { position: absolute; left: 0; right: 0; bottom: 26cqw; display: flex; flex-direction: column-reverse; }
+.startline__bar { height: 1.2cqw; margin: 0 var(--pad); background: var(--white); }
+.startline__txt { text-align: center; font-size: 7cqw; letter-spacing: .3em; margin-bottom: 2cqw; opacity: .9; transform: scaleY(.7); }
+.scroll-hint { position: absolute; left: var(--pad); bottom: 12cqw; font-size: 2.8cqw; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.scroll-hint span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(1cqw); } }
+
+/* =========================================================================
+   02 Distance
+   ========================================================================= */
+.scene--distance { background: var(--white); color: var(--black); }
+.big-km { font-size: 27cqw; line-height: .9; color: var(--orange); display: flex; align-items: baseline; flex-wrap: wrap; gap: 2cqw; }
+.big-km small { font-size: 9cqw; color: var(--black); }
+.oval { position: relative; width: 86cqw; margin: 10cqw auto 0; }
+.oval__svg { display: block; width: 100%; overflow: visible; }
+.oval__lane { fill: none; stroke: var(--g100); stroke-width: 2; }
+.oval__lane--in { stroke: var(--g300); stroke-dasharray: 3 5; }
+.oval__run { fill: none; stroke: var(--orange); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
+body.still .oval__run { stroke-dashoffset: 0; }
+.oval__mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.oval__n { font-size: 14cqw; line-height: 1; }
+.oval__n small { font-size: 7cqw; }
+.oval__l { font-size: 3cqw; margin-top: 1cqw; color: var(--g600); }
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6cqw 4cqw; margin-top: 12cqw; padding-left: 2cqw; }
+.mini__v { font-size: 9cqw; line-height: 1; }
+.mini__l { font-size: 2.6cqw; color: var(--g600); margin-top: 1cqw; text-transform: uppercase; letter-spacing: .06em; }
+.mini--blue .mini__v { color: var(--blue); }
+
+/* =========================================================================
+   03 Monthly: the line is the chart
+   ========================================================================= */
+.scene--monthly { background: var(--black); }
+.months { margin-top: 12cqw; }
+.month { position: relative; height: 12cqw; border-top: .15cqw solid rgba(255,255,255,.1); }
+.month:last-child { border-bottom: .15cqw solid rgba(255,255,255,.1); }
+.month__m { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 3.4cqw; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--g400); }
+.month__km { position: absolute; left: 11cqw; top: 50%; transform: translateY(-50%); font-size: 5cqw; display: flex; align-items: center; gap: 1.6cqw; }
+.month__km em { font-family: var(--sans); font-style: normal; font-size: 2.4cqw; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; background: var(--blue); color: var(--white); padding: .6cqw 1.8cqw; border-radius: 10cqw; }
+.month__pt { position: absolute; top: 50%; left: calc(30% + var(--k) * 66%); width: 0; height: 0; }
+.month__bar { position: absolute; top: 50%; left: 30%; height: .3cqw; width: calc(var(--k) * 66%); background: linear-gradient(90deg, transparent, rgba(254,74,0,.45)); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--ease) .2s; }
+.month.in .month__bar, body.still .month__bar { transform: none; }
+.month--peak .month__m { color: var(--white); }
+.month--peak .month__km { color: var(--orange); }
+
+/* =========================================================================
+   04 PRs (lane blue)
+   ========================================================================= */
+.scene--prs { background: var(--blue); }
+.scene--prs .kicker__c { color: var(--white); }
+.scene--prs .hi { color: var(--orange); }
+.deco--prs { width: 80cqw; right: -24cqw; top: 6cqw; opacity: .9; }
+.prs { margin-top: 10cqw; }
+.pr { position: relative; padding: 6cqw 0 6cqw 6cqw; border-top: .2cqw solid rgba(255,255,255,.25); }
+.pr__cp { position: absolute; left: -3.5cqw; top: 9cqw; width: 0; height: 0; }
+.pr__cp b { position: absolute; left: 0; top: 0; width: 3.4cqw; height: 3.4cqw; margin: -1.7cqw; border-radius: 50%; background: var(--blue); border: .6cqw solid var(--white); font-size: 0; }
+.pr__body { position: relative; }
+.pr__dist { position: absolute; right: -2cqw; top: -4cqw; font-family: var(--display); font-size: 22cqw; line-height: 1; color: transparent; -webkit-text-stroke: .25cqw rgba(255,255,255,.28); white-space: nowrap; z-index: 0; }
+.pr__time { position: relative; font-size: 17cqw; line-height: .95; }
+.pr__meta { position: relative; font-size: 3cqw; margin-top: 2cqw; opacity: .85; }
+.pr--r .pr__dist { right: auto; left: 38cqw; }
+.scene--prs .source { opacity: .8; }
+
+/* =========================================================================
+   05 Race calendar
+   ========================================================================= */
+.scene--races { background: var(--white); color: var(--black); }
+.races__head { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 4cqw; }
+.races__head .kicker { grid-column: 1 / -1; }
+.races__n { font-size: 52cqw; line-height: .78; color: var(--orange); }
+.races__head .h1 { padding-bottom: 2cqw; }
+.timeline { position: relative; height: 240cqw; margin-top: 14cqw; }
+.timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .25cqw dashed var(--g300); }
+.race { position: absolute; width: 50%; }
+.race--l { right: 50%; padding-right: 7cqw; text-align: right; }
+.race--r { left: 50%; padding-left: 7cqw; }
+.race__pin { position: absolute; top: 2cqw; width: 3.6cqw; height: 3.6cqw; border-radius: 50%; background: var(--white); border: .7cqw solid var(--orange); z-index: 7; }
+.race--l .race__pin { right: -1.8cqw; }
+.race--r .race__pin { left: -1.8cqw; }
+.race__date { font-size: 2.8cqw; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--g400); }
+.race__name { font-size: 5cqw; font-weight: 700; line-height: 1.1; margin-top: .8cqw; letter-spacing: -.01em; }
+.race__meta { font-size: 3.2cqw; margin-top: 1cqw; display: flex; gap: 2cqw; }
+.race--l .race__meta { justify-content: flex-end; }
+.race__meta span { color: var(--g600); }
+.race__tags { margin-top: 1.6cqw; display: flex; gap: 1.2cqw; }
+.race--l .race__tags { justify-content: flex-end; }
+.tag { font-style: normal; font-size: 2.4cqw; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; padding: .7cqw 2cqw; border-radius: 10cqw; }
+.tag--podium { background: var(--blue); color: var(--white); }
+.tag--pr { background: var(--orange); color: var(--white); }
+.tag--pacer { background: var(--black); color: var(--white); }
+.timeline__gap { position: absolute; left: 0; width: 50%; padding-right: 7cqw; transform: translateY(-50%); text-align: right; font-size: 3.4cqw; line-height: 1.35; color: var(--g600); font-style: italic; }
+.timeline__gap span { color: var(--orange); font-style: normal; font-weight: 600; }
+.source--dark { color: var(--g600); }
+
+/* =========================================================================
+   06 Highlights: sticky photo stack
+   ========================================================================= */
+.scene--hls { padding: 0; background: var(--black); overflow: visible; }
+.hl { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--black); }
+.hl__photo { position: absolute; inset: 0; }
+.hl__img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.15 - var(--p, 1) * .15)); transform-origin: 50% 30%; }
+.hl__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 22%, transparent 42%, rgba(0,0,0,.85) 78%, #000 100%); }
+.hl__in { position: absolute; inset: 0; padding: 18cqw var(--pad) 24cqw 16cqw; display: flex; flex-direction: column; justify-content: space-between; }
+.hl__count { font-size: 5cqw; opacity: .9; }
+.hl__count span { font-size: 12cqw; color: var(--orange); }
+.hl__date { font-size: 3cqw; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.hl__tag { font-size: 14cqw; line-height: .95; margin-top: 3cqw; }
+.hl__tag--long { font-size: 10cqw; }
+.hl__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; margin-top: 7cqw; padding-top: 4cqw; border-top: .2cqw solid rgba(255,255,255,.3); }
+.hl__stat p:first-child { font-size: 2.6cqw; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.hl__stat .display { font-size: 5.4cqw; white-space: nowrap; margin-top: 1cqw; }
+
+/* =========================================================================
+   07 Pacer (orange)
+   ========================================================================= */
+.scene--pacer { background: var(--orange); color: var(--black); }
+.scene--pacer .kicker__c { color: var(--white); }
+.deco--pacer { left: -10cqw; right: -10cqw; top: 2cqw; opacity: .8; }
+.pacer__head { display: flex; align-items: flex-end; gap: 4cqw; }
+.pacer__x { font-size: 34cqw; line-height: .78; color: var(--white); }
+.pacer__head .h1 { padding-bottom: 1cqw; font-size: 10cqw; }
+.pacer__mid { display: grid; grid-template-columns: 1fr 52cqw; gap: 5cqw; align-items: end; margin-top: 10cqw; }
+.pacer__photo { position: relative; transform: rotate(3deg) translateY(5cqw); background: var(--black); padding: 1.4cqw 1.4cqw 0; }
+.pacer__photo.in { transform: rotate(3deg); }
+.pacer__img { display: block; width: 100%; aspect-ratio: 2 / 2.6; object-fit: cover; }
+.pacer__photo figcaption { color: var(--white); font-size: 2.6cqw; padding: 2cqw .4cqw; letter-spacing: .04em; }
+.pacer__lede { margin: 0; font-size: 3.6cqw; }
+.flags { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; margin-top: 16cqw; }
+.flag { position: relative; padding-top: 0; }
+.flag__pole { display: block; width: .7cqw; height: 34cqw; background: var(--black); margin-left: 1cqw; }
+.flag__cloth { position: absolute; top: 0; left: 1.7cqw; background: var(--black); color: var(--white); padding: 2cqw 2.6cqw 2.4cqw; clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%); padding-right: 5cqw; transform-origin: left center; }
+.flag.in .flag__cloth { animation: wave 2.4s ease-in-out infinite; animation-delay: calc(var(--d) * .3s); }
+@keyframes wave { 50% { transform: skewY(-3deg) scaleX(.97); } }
+.flag__t { font-size: 5.4cqw; line-height: 1; }
+.flag__p { font-size: 2.6cqw; margin-top: .8cqw; opacity: .8; }
+.flag__race { font-size: 3cqw; font-weight: 700; margin-top: 5cqw; line-height: 1.2; }
+.flag__meta { font-size: 2.5cqw; margin-top: .6cqw; opacity: .75; }
+
+/* =========================================================================
+   08 Shoes: ten lanes
+   ========================================================================= */
+.scene--shoes { background: var(--black); }
+.lanes { position: relative; margin-top: 10cqw; background: var(--blue); border-top: .4cqw solid var(--white); }
+.lane { position: relative; height: 13cqw; border-bottom: .4cqw solid var(--white); padding-left: 10cqw; padding-right: 10cqw; }
+.lane__n { position: absolute; left: 0; top: 0; bottom: 0; width: 9cqw; display: grid; place-items: center; font-size: 7cqw; border-right: .4cqw solid rgba(255,255,255,.4); }
+.lane__name { position: absolute; left: 11.5cqw; top: 1.4cqw; font-size: 2.6cqw; font-weight: 600; letter-spacing: .02em; opacity: .9; }
+.lane__km { position: absolute; right: 11cqw; top: 1.4cqw; font-size: 2.6cqw; font-weight: 650; font-variant-numeric: tabular-nums; }
+.lane__shoe { position: absolute; left: 11cqw; bottom: .8cqw; width: calc(100% - 22cqw); height: 7.6cqw; }
+.lane__img { position: absolute; bottom: 0; left: 0; height: 7.6cqw; width: auto; filter: drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.35)); transition: left 1.6s var(--ease), transform 1.6s var(--ease); transition-delay: calc(var(--i) * 70ms + .2s); }
+.lanes.in .lane__img, body.still .lane__img { left: calc(var(--k) * 100%); transform: translateX(calc(var(--k) * -100%)); }
+.lanes__finish { position: absolute; top: 0; bottom: 0; right: 4.5cqw; width: 3cqw; background: repeating-conic-gradient(var(--white) 0 25%, var(--black) 0 50%) 0 0 / 1.5cqw 1.5cqw; }
+.lanes__finish--b { visibility: hidden; }
+
+/* =========================================================================
+   09 Brands: one lap split by brand
+   ========================================================================= */
+.scene--brands { background: var(--white); color: var(--black); }
+.oval--brands { margin-top: 10cqw; }
+.ring { fill: none; stroke: var(--orange); stroke-width: 16; stroke-dasharray: 0 100; stroke-dashoffset: var(--at); transition: stroke-dasharray 1s var(--ease); transition-delay: calc(var(--d) * 90ms + .2s); }
+.ring--cn { stroke: var(--blue); }
+.ring--other { stroke: var(--g300); }
+.oval--brands.in .ring, body.still .ring { stroke-dasharray: var(--len) 100; }
+.oval--brands .oval__n { color: var(--blue); }
+.brands { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqw 6cqw; margin-top: 10cqw; }
+.brand { display: grid; grid-template-columns: 2.4cqw 1fr auto; align-items: center; gap: 2cqw; font-size: 3.4cqw; padding-bottom: 2cqw; border-bottom: .15cqw solid var(--g100); }
+.brand i { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: var(--orange); }
+.brand--cn i { background: var(--blue); }
+.brand--other i { background: var(--g300); }
+.brand__name { font-weight: 600; }
+.brand__pct { font-variant-numeric: tabular-nums; color: var(--g600); }
+.scene--brands .fact { color: var(--g600); }
+
+/* =========================================================================
+   10 Medals: hung on the line
+   ========================================================================= */
+.scene--medals { background: var(--black); }
+.hangers { margin-top: 12cqw; }
+.hanger { position: relative; display: flex; justify-content: space-between; padding: 0 2cqw; margin-bottom: 8cqw; }
+.hanger--rtl { flex-direction: row-reverse; }
+.medal { width: 23cqw; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
+.medal:nth-of-type(2) { margin-top: 5cqw; }
+.medal.in { animation: swing 3.2s ease-in-out infinite; animation-delay: calc(var(--d) * .4s); }
+@keyframes swing { 0%, 100% { transform: rotate(var(--sw)); } 50% { transform: rotate(calc(var(--sw) * -1)); } }
+.medal__hook { display: block; width: 0; height: 0; }
+.medal__img { display: block; height: 40cqw; width: auto; max-width: 23cqw; object-fit: contain; filter: drop-shadow(0 1.5cqw 2cqw rgba(0,0,0,.6)); }
+.medal figcaption { font-size: 2.6cqw; text-align: center; margin-top: 2cqw; opacity: .8; }
+
+/* =========================================================================
+   11 Thanks / finish
+   ========================================================================= */
+.scene--thanks { background: var(--black); padding-top: 16cqw; padding-bottom: 0; display: flex; flex-direction: column; }
+.finish { position: relative; margin: 0 calc(var(--pad) * -1); }
+.finish__checker { height: 6cqw; background: repeating-conic-gradient(var(--white) 0 25%, var(--black) 0 50%) 0 0 / 6cqw 6cqw; }
+.finish__txt { text-align: center; font-size: 7cqw; letter-spacing: .3em; margin-top: 2.5cqw; transform: scaleY(.7); }
+.thanks__in { margin-top: 12cqw; }
+.thanks__in .h1 { font-size: 14cqw; }
+.chips { display: flex; flex-wrap: wrap; gap: 2cqw; margin-top: 5cqw; }
+.thanks__photo { margin: 10cqw calc(var(--pad) * -1) 0; position: relative; }
+.thanks__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #000 0%, transparent 25%, transparent 70%, #000 100%); }
+.thanks__img { display: block; width: 100%; height: auto; }
+.thanks__next { font-size: 6cqw; text-align: center; padding: 8cqw 0 18cqw; color: var(--cover-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-r] { transition: none; transform: none; }
+  .medal.in, .flag.in .flag__cloth, .scroll-hint span { animation: none; }
+}

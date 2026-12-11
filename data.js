@@ -142,6 +142,7 @@ window.YIR = {
   },
 
   /* Slide 9 — shoe brands. Top entries of `list` are shown (show), share is km / totalKm.
+     cn: true marks Chinese brands (blue in the immersive version's brand lap).
      totalKm and pairs/brands totals cover every shoe logged, not only the ones shown. */
   brands: {
     show: 10,
@@ -150,15 +151,15 @@ window.YIR = {
     pairs: 27,
     list: [
       { name: "ASICS",       pairs: 5, km: 806.9 },
-      { name: "Li-Ning",     pairs: 3, km: 581.5 },
-      { name: "Bmai",        pairs: 4, km: 418.7 },
+      { name: "Li-Ning",     pairs: 3, km: 581.5, cn: true },
+      { name: "Bmai",        pairs: 4, km: 418.7, cn: true },
       { name: "Adidas",      pairs: 5, km: 417.2 },
-      { name: "Anta",        pairs: 1, km: 231.0 },
-      { name: "361",         pairs: 1, km: 170.3 },
-      { name: "Qiaodan",     pairs: 2, km: 150.0 },
-      { name: "Dynafish",    pairs: 1, km: 142.9 },
+      { name: "Anta",        pairs: 1, km: 231.0, cn: true },
+      { name: "361",         pairs: 1, km: 170.3, cn: true },
+      { name: "Qiaodan",     pairs: 2, km: 150.0, cn: true },
+      { name: "Dynafish",    pairs: 1, km: 142.9, cn: true },
       { name: "PUMA",        pairs: 1, km: 112.5 },
-      { name: "Xtep",        pairs: 2, km: 68.1 },
+      { name: "Xtep",        pairs: 2, km: 68.1, cn: true },
       { name: "New Balance", pairs: 1, km: 48.0 },
       { name: "Nike",        pairs: 1, km: 10.0 },
     ],
