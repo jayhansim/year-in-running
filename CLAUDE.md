@@ -71,7 +71,7 @@ When adding a slide, check all three formats.
 
 ### Exports (`app.js`)
 
-- **PNG export:** `snapshot(i)` calls `htmlToImage.toCanvas` at full stage size, with `pixelRatio: 1`.
+- **PNG export:** `snapshot(i, scale)` calls `htmlToImage.toCanvas` at full stage size with `pixelRatio: scale`. Single and zip PNG exports pass `PNG_SCALE` (2), so a reel PNG is 2160×3840; video frames use the default 1×.
 - **Video export:** `recordVideo()` snapshots every slide, then plays them on a canvas with a slow zoom and an orange wipe transition. `MediaRecorder` captures the canvas in real time.
   - Container: mp4 (H.264) when the browser supports it, otherwise webm.
   - Timing comes from the `VIDEO` constant.

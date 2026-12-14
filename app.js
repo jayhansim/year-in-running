@@ -123,7 +123,10 @@
   /* ---------- snapshots (PNG / video frames) ---------- */
   const host = $("capture-host");
 
-  async function snapshot(i) {
+  /* PNG exports render at 2× the stage size (e.g. reel 2160×3840); video stays at 1×. */
+  const PNG_SCALE = 2;
+
+  async function snapshot(i, scale = 1) {
     const f = FORMATS[state.format];
     host.innerHTML = "";
     const wrap = document.createElement("div");
@@ -137,7 +140,7 @@
     host.appendChild(wrap);
     await Promise.all([...wrap.querySelectorAll("img")].map((img) => (img.complete ? 0 : new Promise((r) => { img.onload = img.onerror = r; }))));
     await document.fonts.ready;
-    const canvas = await htmlToImage.toCanvas(wrap, { width: f.w, height: f.h, canvasWidth: f.w, canvasHeight: f.h, pixelRatio: 1, backgroundColor: "#000" });
+    const canvas = await htmlToImage.toCanvas(wrap, { width: f.w, height: f.h, canvasWidth: f.w, canvasHeight: f.h, pixelRatio: scale, backgroundColor: "#000" });
     host.innerHTML = "";
     return canvas;
   }
@@ -165,7 +168,7 @@
   async function exportCurrentPng() {
     busy("Rendering slide…", 0.5);
     try {
-      const c = await snapshot(state.index);
+      const c = await snapshot(state.index, PNG_SCALE);
       const s = state.deck[state.index];
       download(await toBlob(c), `${fileBase()}-${String(state.index + 1).padStart(2, "0")}-${s.key}.png`);
     } catch (e) { alert("Export failed: " + e.message); console.error(e); }
@@ -177,7 +180,7 @@
     try {
       for (let i = 0; i < state.deck.length; i++) {
         busy(`Rendering slide ${i + 1} of ${state.deck.length}…`, i / state.deck.length, "Keep this tab in front while it runs.");
-        const c = await snapshot(i);
+        const c = await snapshot(i, PNG_SCALE);
         zip.file(`${String(i + 1).padStart(2, "0")}-${state.deck[i].key}.png`, await toBlob(c));
       }
       busy("Zipping…", 1);
