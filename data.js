@@ -32,7 +32,7 @@ window.YIR = {
     { distance: "1K",       time: "3:30",    date: "May 2026", where: "Track session",      source: "COROS" },
     { distance: "5K",       time: "19:32",   date: "May 2026", where: "Road TT",            source: "COROS" },
     { distance: "10K",      time: "40:56",   date: "Nov 2026", where: "YAPEIM RUN",         source: "Race results" },
-    { distance: "Half",     time: "1:29:55", date: "Mar 2026", where: "SPH Shanghai Half",  source: "Race results" },
+    { distance: "Half",     time: "1:29:55", date: "Mar 2026", where: "SPD Shanghai Half",  source: "Race results" },
     { distance: "Marathon", time: "3:14:14", date: "Dec 2026", where: "Shanghai Marathon",  source: "Race results" },
   ],
 
@@ -42,7 +42,7 @@ window.YIR = {
   races: [
     { date: "Feb 08", name: "MAIWP Run",          distance: "21.1K", time: "1:27:01", result: "podium", short: true },
     { date: "Feb 22", name: "Osaka Marathon",     distance: "42.2K", time: "3:18:56", result: "" },
-    { date: "Mar 15", name: "SPH Shanghai Half",  distance: "21.1K", time: "1:29:55", result: "pr" },
+    { date: "Mar 15", name: "SPD Shanghai Half",  distance: "21.1K", time: "1:29:55", result: "pr" },
     { date: "Aug 23", name: "Merdeka Run",        distance: "21.1K", time: "1:28:07", result: "podium", short: true },
     { date: "Oct 04", name: "KLSCM",              distance: "42.2K", time: "3:29:16", result: "" },
     { date: "Nov 01", name: "Garmin Run",         distance: "21.1K", time: "1:35:35", result: "" },
@@ -74,7 +74,7 @@ window.YIR = {
       ],
     },
     {
-      race: "SPH Shanghai Half", date: "Mar 15, 2026",
+      race: "SPD Shanghai Half", date: "Mar 15, 2026",
       photo: "photos/highlights/shanghai-half.jpg",
       tagline: "First sub-1:30.",
       stats: [
@@ -169,7 +169,7 @@ window.YIR = {
   medals: [
     { name: "MAIWP Run",         photo: "photos/medals/maiwp.png" },
     { name: "Osaka Marathon",    photo: "photos/medals/osaka-marathon.png" },
-    { name: "SPH Shanghai Half", photo: "photos/medals/shanghai-half.png" },
+    { name: "SPD Shanghai Half", photo: "photos/medals/shanghai-half.png" },
     { name: "Merdeka Run",       photo: "photos/medals/merdeka.png" },
     { name: "KLSCM",             photo: "photos/medals/klscm.png" },
     { name: "Garmin Run",        photo: "photos/medals/garmin-run.png" },
