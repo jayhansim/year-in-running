@@ -10,8 +10,8 @@ window.YIR = {
 
   /* Slide 2 — high-level summary */
   summary: {
-    distanceKm: 2026,      // total km
-    trainingLoad: 48210,   // COROS total training load
+    distanceKm: 3214.5,    // total km, from Strava (= sum of monthly)
+    trainingLoad: 37891,   // COROS total training load
     races: 9,
     podiums: 3,
     // secondary line (optional)
@@ -19,12 +19,12 @@ window.YIR = {
     hours: 201,
   },
 
-  /* Slide 3 — monthly km (12 entries) */
+  /* Slide 3 — monthly km (12 entries). From Strava: every Run in 2026 (319 runs, to Dec 9). */
   monthly: [
-    { m: "Jan", km: 142 }, { m: "Feb", km: 158 }, { m: "Mar", km: 196 },
-    { m: "Apr", km: 174 }, { m: "May", km: 188 }, { m: "Jun", km: 121 },
-    { m: "Jul", km: 139 }, { m: "Aug", km: 205 }, { m: "Sep", km: 232 },
-    { m: "Oct", km: 248 }, { m: "Nov", km: 171 }, { m: "Dec", km: 52 },
+    { m: "Jan", km: 365.6 }, { m: "Feb", km: 214.5 }, { m: "Mar", km: 219.7 },
+    { m: "Apr", km: 280.0 }, { m: "May", km: 335.0 }, { m: "Jun", km: 318.4 },
+    { m: "Jul", km: 259.4 }, { m: "Aug", km: 349.5 }, { m: "Sep", km: 231.5 },
+    { m: "Oct", km: 256.7 }, { m: "Nov", km: 295.6 }, { m: "Dec", km: 88.6 },
   ],
 
   /* Slide 4 — PRs. source feeds the "Source:" badge, grouped in this order */
