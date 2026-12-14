@@ -87,6 +87,7 @@
               <p class="chart-head__note">Biggest month: <b>${esc(peak.m)}</b> with ${fmt(peak.km)} km</p>
             </div>
             <div class="chart-wrap anim" style="--d:2">${barChart(D.monthly, { ...c, dark: true })}</div>
+            ${D.monthlyAsOf && D.monthly.some((m) => m.partial) ? `<p class="footnote race-note anim" style="--d:3">* As of ${esc(D.monthlyAsOf)}</p>` : ""}
           </div>`,
       };
     },

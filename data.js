@@ -19,12 +19,14 @@ window.YIR = {
     hours: 201,
   },
 
-  /* Slide 3 — monthly km (12 entries). From Strava: every Run in 2026 (319 runs, to Dec 9). */
+  /* Slide 3 — monthly km (12 entries). From Strava: every Run in 2026 (319 runs, to Dec 9).
+     partial: true marks a month still in progress: an asterisk on its label and a "* As of" footnote (monthlyAsOf). */
+  monthlyAsOf: "14 Dec 2026",
   monthly: [
     { m: "Jan", km: 365.6 }, { m: "Feb", km: 214.5 }, { m: "Mar", km: 219.7 },
     { m: "Apr", km: 280.0 }, { m: "May", km: 335.0 }, { m: "Jun", km: 318.4 },
     { m: "Jul", km: 259.4 }, { m: "Aug", km: 349.5 }, { m: "Sep", km: 231.5 },
-    { m: "Oct", km: 256.7 }, { m: "Nov", km: 295.6 }, { m: "Dec", km: 88.6 },
+    { m: "Oct", km: 256.7 }, { m: "Nov", km: 295.6 }, { m: "Dec", km: 88.6, partial: true },
   ],
 
   /* Slide 4 — PRs. source feeds the "Source:" badge, grouped in this order */

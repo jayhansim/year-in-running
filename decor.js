@@ -96,7 +96,7 @@
       const rr = Math.min(r, bh);
       const path = `M${x0.toFixed(1)},${base.toFixed(1)}V${(top + rr).toFixed(1)}Q${x0.toFixed(1)},${top.toFixed(1)} ${(x0 + rr).toFixed(1)},${top.toFixed(1)}H${(x0 + bw - rr).toFixed(1)}Q${(x0 + bw).toFixed(1)},${top.toFixed(1)} ${(x0 + bw).toFixed(1)},${(top + rr).toFixed(1)}V${base.toFixed(1)}Z`;
       marks += `<path class="bar" style="--i:${i}" d="${path}" fill="${ORANGE}" fill-opacity="${peak ? 1 : 0.45}"/>`;
-      marks += `<text x="${cx(i)}" y="${h - pad.b + fs * 1.6}" text-anchor="middle" font-size="${fs * 0.85}" fill="${peak ? ORANGE : mute}" font-weight="${peak ? 600 : 450}">${d.m}</text>`;
+      marks += `<text x="${cx(i)}" y="${h - pad.b + fs * 1.6}" text-anchor="middle" font-size="${fs * 0.85}" fill="${peak ? ORANGE : mute}" font-weight="${peak ? 600 : 450}">${d.m}${d.partial ? "*" : ""}</text>`;
       marks += `<text class="pt-label" style="--i:${i}" x="${cx(i)}" y="${top - fs * 0.5}" text-anchor="middle" font-size="${fs * (peak ? 1.05 : 0.75)}" font-weight="${peak ? 600 : 450}" fill="${peak ? ink : mute}">${d.km}</text>`;
     });
 
