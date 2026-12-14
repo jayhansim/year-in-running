@@ -122,7 +122,7 @@ body.clean .viewport { inset: 0; }
 }
 .stage[data-format="post"] {
   --pad: 80px; --pad-t: 88px; --pad-b: 64px;
-  --fs-hero: 260px; --fs-h1: 96px; --fs-stat: 112px; --fs-lede: 30px; --fs-body: 24px; --fs-label: 19px;
+  --fs-hero: 260px; --fs-h1: 120px; --fs-stat: 112px; --fs-lede: 30px; --fs-body: 24px; --fs-label: 19px;
 }
 .stage[data-format="reel"] .progress { top: 150px; }
 
@@ -277,8 +277,6 @@ body.clean .viewport { inset: 0; }
 .pr__meta { grid-area: meta; font-size: calc(var(--fs-label) * .95); text-align: right; line-height: 1.35; opacity: .7; }
 .stage[data-format="web"] .pr__meta { text-align: left; margin-top: 12px; }
 .stage[data-format="post"] .pr__time { font-size: calc(var(--fs-stat) * .55); }
-.stage[data-format="post"] .h1 { font-size: calc(var(--fs-h1) * .9); }
-.stage[data-format="post"] .slide[data-key="prs"] .h1 br { display: none; }
 
 /* =========================================================================
    05 Races
