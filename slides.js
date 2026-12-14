@@ -87,7 +87,7 @@
             ${kicker(2, "Month by month")}
             <div class="chart-head anim" style="--d:1">
               <h2 class="h1">${fmt(total)}<small>km</small></h2>
-              <p class="chart-head__note">Biggest month: <b>${esc(peak.m)}</b> with ${fmt(peak.km)} km<br/>Average: ${fmt(avg.toFixed(1))} km</p>
+              <p class="chart-head__note">Biggest month: <b>${esc(peak.m)}</b> with ${fmt(peak.km)} km<br/>Monthly average: ${fmt(avg.toFixed(1))} km</p>
             </div>
             <div class="chart-wrap anim" style="--d:2">${barChart(D.monthly, { ...c, dark: true })}</div>
             ${D.monthlyAsOf && D.monthly.some((m) => m.partial) ? `<p class="footnote race-note anim" style="--d:3">* As of ${esc(D.monthlyAsOf)}</p>` : ""}
