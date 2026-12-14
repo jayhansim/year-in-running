@@ -61,7 +61,7 @@
           <div class="deco deco--tr">${splatter({ seed: 11, w: 700, h: 500, n: 220, angle: -25 })}</div>
           <div class="frame">
             ${kicker(1, "The year in numbers")}
-            <h2 class="h1 anim" style="--d:1">You kept<br/>showing up.</h2>
+            <h2 class="h1 anim" style="--d:1">You <span class="accent">kept</span><br/>showing up.</h2>
             <div class="stats">
               ${stat("Distance", s.distanceKm, "km", "", 0)}
               ${stat("Training load", s.trainingLoad, "", "", 1)}
