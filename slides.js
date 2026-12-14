@@ -241,7 +241,7 @@
         <div class="deco deco--bl">${splatter({ seed: 71, w: 700, h: 500, n: 200, angle: 15 })}</div>
         <div class="frame">
           ${kicker(9, "Hardware")}
-          <h2 class="h1 anim" style="--d:1">Hard-earned medals.</h2>
+          <h2 class="h1 anim" style="--d:1">Medals <br/>earned.</h2>
           <div class="medals" style="--n:${D.medals.length}">
             ${D.medals.map((m, i) => `
               <figure class="medal anim" style="--d:${i + 2}">
