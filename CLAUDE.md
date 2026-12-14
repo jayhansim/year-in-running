@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A slideshow recapping 2026 in running, styled like Spotify Wrapped. It is a static site with no build step, no package manager and no tests. The same deck renders in three formats: web (16:9), Instagram Reel (9:16) and Instagram post (4:5). It exports PNGs per slide (or a zip of all slides) and a video recording.
+A slideshow recapping 2026 in running, styled like Spotify Wrapped. It is a static site with no build step, no package manager and no tests. The same deck renders in three formats: web (16:9), Instagram Reel (9:16) and Instagram post (3:4). It exports PNGs per slide (or a zip of all slides) and a video recording.
 
 ## Run
 

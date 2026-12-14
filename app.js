@@ -4,7 +4,7 @@
   const FORMATS = {
     web:  { w: 1920, h: 1080, label: "Web 16:9" },
     reel: { w: 1080, h: 1920, label: "Reel 9:16" },
-    post: { w: 1080, h: 1350, label: "Post 4:5" },
+    post: { w: 1080, h: 1440, label: "Post 3:4" },
   };
   const AUTOPLAY_MS = 4500;
   const VIDEO = { holdMs: 3200, wipeMs: 650, fps: 30, bitrate: 12_000_000 };

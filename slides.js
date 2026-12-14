@@ -23,7 +23,7 @@
   const CHART = {
     web: { w: 1728, h: 600, fs: 24 },
     reel: { w: 920, h: 860, fs: 26 },
-    post: { w: 920, h: 640, fs: 24 },
+    post: { w: 920, h: 720, fs: 24 },
   };
 
   /* "COROS (1K, 5K) · Race results (10K, Half, Marathon)", grouped in data order */

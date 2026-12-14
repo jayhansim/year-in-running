@@ -24,7 +24,7 @@ Every bit of text, every number and every photo path lives in **`data.js`**. The
 |---|---|---|
 | Web 16:9 | 1920×1080 | presenting / sharing a link |
 | Reel 9:16 | 1080×1920 | Instagram Reel (content kept clear of the IG UI zones) |
-| Post 4:5 | 1080×1350 | Instagram carousel post |
+| Post 3:4 | 1080×1440 | Instagram carousel post |
 
 URL: `?format=web|reel|post#<slide>`. Add `&clean=1` to hide the toolbar, or `&still=1` to turn off animations.
 
