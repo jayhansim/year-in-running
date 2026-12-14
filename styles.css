@@ -321,7 +321,7 @@ body.clean .viewport { inset: 0; }
 .hl__stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.25); margin-top: calc(var(--fs-body) * .6); }
 .hl__stat { padding-top: calc(var(--fs-body) * .8); }
 .hl__stat { min-width: 0; padding-right: 12px; }
-.hl__stat .display { white-space: nowrap; font-size: calc(var(--fs-stat) * .55); margin-top: .3em; font-variant-numeric: tabular-nums; }
+.hl__stat .display { white-space: nowrap; font-size: calc(var(--fs-stat) * .5); margin-top: .3em; font-variant-numeric: tabular-nums; }
 
 /* =========================================================================
    07 Pacer
