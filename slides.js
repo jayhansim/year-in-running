@@ -68,7 +68,6 @@
               ${stat("Races", s.races, "", "", 2)}
               ${stat("Podiums", s.podiums, "", "stat--accent", 3)}
             </div>
-            <p class="footnote anim" style="--d:6">${fmt(s.runs)} runs · ${fmt(s.hours)} hours on feet</p>
           </div>`,
       };
     },
