@@ -173,6 +173,7 @@ body.clean .viewport { inset: 0; }
 .deco svg { display: block; width: 100%; height: 100%; }
 .deco--tr { right: -120px; top: -60px; width: 760px; height: 540px; transform: rotate(-8deg); }
 .deco--br { right: -220px; top: -40px; width: 760px; height: 640px; transform: rotate(180deg); }
+.stage[data-format="post"] .deco--br { right: -380px; }
 .deco--bl { right: -160px; top: -40px; width: 700px; height: 500px; opacity: .9; }
 .deco--lines-b { left: 0; right: 0; bottom: 0; height: 240px; }
 .deco--lines-t { left: 0; right: 0; top: 0; height: 300px; }
