@@ -75,6 +75,9 @@
 
     monthly: (fmtName) => {
       const peak = D.monthly.reduce((a, b) => (b.km > a.km ? b : a));
+      // average over complete months only: a partial month (still in progress) would drag it down
+      const full = D.monthly.filter((m) => !m.partial);
+      const avg = full.reduce((a, m) => a + m.km, 0) / full.length;
       const c = CHART[fmtName];
       return {
         theme: "dark",
@@ -84,7 +87,7 @@
             ${kicker(2, "Month by month")}
             <div class="chart-head anim" style="--d:1">
               <h2 class="h1">${fmt(total)}<small>km</small></h2>
-              <p class="chart-head__note">Biggest month: <b>${esc(peak.m)}</b> with ${fmt(peak.km)} km</p>
+              <p class="chart-head__note">Biggest month: <b>${esc(peak.m)}</b> with ${fmt(peak.km)} km<br/>Average: ${fmt(avg.toFixed(1))} km</p>
             </div>
             <div class="chart-wrap anim" style="--d:2">${barChart(D.monthly, { ...c, dark: true })}</div>
             ${D.monthlyAsOf && D.monthly.some((m) => m.partial) ? `<p class="footnote race-note anim" style="--d:3">* As of ${esc(D.monthlyAsOf)}</p>` : ""}
